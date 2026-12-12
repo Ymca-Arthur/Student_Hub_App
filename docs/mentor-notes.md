@@ -117,7 +117,8 @@ temporary/demo in comments — safe to trim once the concept is solid.
 ## Architecture folder (Submission 2) — decisions made
 
 - **Framework tagging** (tracking whether an item belongs to School / Academic course / External
-  class): **skipped for now** — can be added as a field later without restructuring anything.
+  class): a `framework` field on `Project`, `ScheduleEntry` and `Exam` in the diagram, matching chapter A
+  of the project book. Not in the code yet.
 - **Home screen squares:** Projects, Weekly Schedule, Upcoming Exams, Grades, 25-5 (Pomodoro
   Technique). Renamed from an initial draft (Tasks/Timetable/Exams/Grades/Timer).
 - **Class naming matches the labels**, not just button text — already done in code for Projects

@@ -9,9 +9,9 @@ screen; system back button returns to Home. Five features, five screens, five Ac
 
 ## Decisions made
 
-- **Framework tagging** (tracking whether a task/exam belongs to School / Academic course / External
-  class): **skipped for now**. Keeps the first version simple; can be added as a field later without
-  restructuring anything, once the 5 basic screens work end to end.
+- **Framework tagging** (School / Academic course / External class): `Project`, `ScheduleEntry` and
+  `Exam` have a `framework` field in the design, because chapter A of the project book promises
+  several frameworks side by side. **Not in the code yet.**
 - **Home screen squares**, renamed from the first draft:
   - Tasks → **Projects**
   - Timetable → **Weekly Schedule**
@@ -61,6 +61,7 @@ classDiagram
         -String title
         -String dueDate
         -boolean done
+        -String framework
         +getTitle() String
         +getDueDate() String
         +isDone() boolean
@@ -71,10 +72,12 @@ classDiagram
         -String dayOfWeek
         -String startTime
         -String endTime
+        -String framework
     }
     class Exam {
         -String subject
         -String date
+        -String framework
     }
     class GradeEntry {
         -String subject

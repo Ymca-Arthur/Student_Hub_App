@@ -153,7 +153,7 @@
     <h1>Student Hub</h1>
     <p class="lede">Screen flow and UML class diagram, rendered from <code style="font-family:var(--mono)">docs/architecture.md</code> so they're actually viewable without pushing to GitHub first.</p>
     <div class="status-row">
-      <span class="chip">Framework tagging: deferred</span>
+      <span class="chip">Framework field: planned</span>
       <span class="chip">5 screens finalized</span>
       <span class="chip">Project* renamed in code</span>
     </div>
@@ -201,6 +201,7 @@ classDiagram
         -String title
         -String dueDate
         -boolean done
+        -String framework
         +getTitle() String
         +getDueDate() String
         +isDone() boolean
@@ -211,10 +212,12 @@ classDiagram
         -String dayOfWeek
         -String startTime
         -String endTime
+        -String framework
     }
     class Exam {
         -String subject
         -String date
+        -String framework
     }
     class GradeEntry {
         -String subject
