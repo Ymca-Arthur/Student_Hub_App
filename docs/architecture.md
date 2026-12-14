@@ -11,7 +11,7 @@ screen; system back button returns to Home. Five features, five screens, five Ac
 
 - **Framework tagging** (School / Academic course / External class): `Project`, `ScheduleEntry` and
   `Exam` have a `framework` field in the design, because chapter A of the project book promises
-  several frameworks side by side. **Not in the code yet.**
+  several frameworks side by side. In the code for `Project` only, so far.
 - **Home screen squares**, renamed from the first draft:
   - Tasks → **Projects**
   - Timetable → **Weekly Schedule**
@@ -44,6 +44,8 @@ flowchart TD
     Home -->|tap 25-5 square| Pomodoro
 
     Projects -.->|back button| Home
+    Projects -->|tap Add project| AddProject["New Project Screen"]
+    AddProject -.->|save or back| Projects
     Schedule -.->|back button| Home
     Exams -.->|back button| Home
     Grades -.->|back button| Home
@@ -58,6 +60,7 @@ behavior — no extra code needed).
 ```mermaid
 classDiagram
     class Project {
+        -String id
         -String title
         -String dueDate
         -boolean done
@@ -65,7 +68,7 @@ classDiagram
         +getTitle() String
         +getDueDate() String
         +isDone() boolean
-        +setDone(boolean)
+        +getFramework() String
     }
     class ScheduleEntry {
         -String subject
@@ -90,6 +93,14 @@ classDiagram
         +onCreateViewHolder()
         +onBindViewHolder()
         +getItemCount() int
+        +setProjects(List~Project~)
+    }
+    class FirestorePaths {
+        +projects()$ CollectionReference
+    }
+    class AddProjectActivity {
+        -String dueDate
+        -save()
     }
     class ScheduleAdapter {
         -List~ScheduleEntry~ entries
@@ -103,10 +114,14 @@ classDiagram
 
     class MainActivity {
         +onCreate()
+        -signIn()
+        -openProjects()
     }
     class ProjectsActivity {
-        -List~Project~ projects
+        -ProjectAdapter adapter
         +onCreate()
+        +onDoneChanged()
+        +onDeleteClicked()
     }
     class WeeklyScheduleActivity {
         +onCreate()
@@ -131,6 +146,9 @@ classDiagram
     ExamAdapter --> Exam
     GradeAdapter --> GradeEntry
     ProjectsActivity --> ProjectAdapter
+    ProjectsActivity --> AddProjectActivity
+    ProjectsActivity --> FirestorePaths
+    AddProjectActivity --> FirestorePaths
     WeeklyScheduleActivity --> ScheduleAdapter
     ExamsActivity --> ExamAdapter
     GradesActivity --> GradeAdapter
@@ -141,13 +159,28 @@ classDiagram
     MainActivity --> PomodoroActivity
 ```
 
+## 3. Study agent (planned, not built)
+
+The project's standout feature, chosen 2026-12-14. It also covers the January "external API" bonus
+requirement. Not yet in the Screen Flow or UML diagrams above.
+
+The student writes a request in Hebrew, such as "I have a math exam on Thursday and I'm weak at trig".
+The agent adds the exam, checks the weekly schedule for free time, and plans 25-5 sessions as tasks.
+The student sees what was added and can approve or delete it.
+
+- **Model:** Google's Gemini through Firebase AI Logic, using function calling.
+- **How it works:** the model asks for one of the app's functions (`addExam`, `getSchedule`,
+  `addProject`), our Java code runs it, and the result goes back to the model.
+- **Depends on:** Firebase, and the features it calls being built first.
+- **Minimum version if time runs short:** the agent only adds exams and plans sessions.
+
 ## Status vs. the code today
 
-- `Project`, `ProjectAdapter`, `item_project.xml` exist and work (Big 4 pattern, dummy data, verified
-  scrolling + recycling in Logcat).
-- `MainActivity` currently shows the Projects list **directly** — it is not yet the 5-square Home hub.
-  That split (moving the list into a new `ProjectsActivity`, turning `MainActivity` into the launcher)
-  is the next real refactor, not done yet.
+- Projects reads, adds, ticks off and deletes items in Firestore (`ProjectsActivity`,
+  `AddProjectActivity`, `FirestorePaths`). Each user signs in anonymously, and `firestore.rules` limits
+  them to their own data.
+- `MainActivity` is the 5-square Home hub, and `ProjectsActivity` holds the list. The other four
+  squares only show "Coming soon".
 - `ScheduleEntry`/`ScheduleAdapter`, `Exam`/`ExamAdapter`, `GradeEntry`/`GradeAdapter`,
   `PomodoroActivity`, `WeeklyScheduleActivity`, `ExamsActivity`, `GradesActivity` — none of these exist
   in code yet. They're diagram-only until built.
@@ -157,5 +190,4 @@ classDiagram
 1. Get this diagram into the actual project book (`Student Hub.docx`) — redraw cleanly in draw.io (the
    sprint doc's suggested tool) or export/screenshot this Mermaid version.
 2. Commit + push current work to GitHub (required by the sprint doc's hands-on section).
-3. When ready to keep building: split `MainActivity` into the Home hub + `ProjectsActivity`, then pick
-   one more feature to build with the same Big 4 pattern.
+3. Build Upcoming Exams, then the other features, with the same Big 4 pattern.

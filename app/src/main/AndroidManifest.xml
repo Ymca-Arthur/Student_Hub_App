@@ -20,6 +20,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ProjectsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AddProjectActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

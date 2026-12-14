@@ -1,3 +1,26 @@
 <resources>
     <string name="app_name">Student Hub</string>
+    <string name="projects">Projects</string>
+    <string name="weekly_schedule">Weekly Schedule</string>
+    <string name="upcoming_exams">Upcoming Exams</string>
+    <string name="grades">Grades</string>
+    <string name="pomodoro">25-5</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="add_project">Add project</string>
+    <string name="new_project">New project</string>
+    <string name="title_hint">Title</string>
+    <string name="pick_date">Pick due date</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_question">Delete \"%1$s\"?</string>
+    <string name="project_details">Due %1$s · %2$s</string>
+    <string name="framework_school">School</string>
+    <string name="framework_course">Academic course</string>
+    <string name="framework_external">External class</string>
+    <string name="title_missing">Write a title</string>
+    <string name="date_missing">Pick a due date</string>
+    <string name="load_failed">Could not load projects</string>
+    <string name="no_projects">No projects yet</string>
+    <string name="not_signed_in">Still connecting. Check your internet and try again.</string>
 </resources>

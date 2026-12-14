@@ -1,15 +1,35 @@
 package com.example.studenthubapp;
 
+import com.google.firebase.firestore.DocumentId;
+
+/** One project or homework item. Each object is one document in Firestore. */
 public class Project {
 
-    private final String title;
-    private final String dueDate;
-    private boolean done;
+    // Stored in Firestore. Changing these values would break data that is already saved.
+    public static final String FRAMEWORK_SCHOOL = "school";
+    public static final String FRAMEWORK_COURSE = "course";
+    public static final String FRAMEWORK_EXTERNAL = "external";
 
-    public Project(String title, String dueDate, boolean done) {
+    @DocumentId
+    private String id; // the document's name, filled in by Firestore
+    private String title;
+    private String dueDate; // yyyy-MM-dd
+    private boolean done;
+    private String framework;
+
+    /** Firestore needs an empty constructor to build objects from documents. */
+    public Project() {
+    }
+
+    public Project(String title, String dueDate, String framework) {
         this.title = title;
         this.dueDate = dueDate;
-        this.done = done;
+        this.framework = framework;
+        this.done = false;
+    }
+
+    public String getId() {
+        return id;
     }
 
     public String getTitle() {
@@ -24,7 +44,7 @@ public class Project {
         return done;
     }
 
-    public void setDone(boolean done) {
-        this.done = done;
+    public String getFramework() {
+        return framework;
     }
 }

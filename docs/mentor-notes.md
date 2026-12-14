@@ -109,7 +109,7 @@ are needed while it's still cheap to change your mind.
 ## Demo: watching recycling happen live
 
 With only 4 dummy items, everything fit on one screen and recycling never actually triggered — nothing
-to observe. Added more dummy data (20 items total, in `MainActivity.java`) so the list scrolls, plus
+to observe. Added more dummy data (20 items total, now in `ProjectsActivity.java`) so the list scrolls, plus
 `Log.d(TAG, ...)` calls in `ProjectAdapter`'s `onCreateViewHolder`/`onBindViewHolder` (tag
 `"RecyclerDemo"`) to watch the create-vs-bind frequency in Logcat while scrolling. Both are marked as
 temporary/demo in comments — safe to trim once the concept is solid.
@@ -128,16 +128,93 @@ temporary/demo in comments — safe to trim once the concept is solid.
   `docs/architecture-viewer.html` (a bigger, styled rendering of the same two diagrams, also published
   as a Claude artifact for quick viewing without opening the repo).
 
+## Concept: Activities, Intents and the Home hub (2026-12-14)
+
+- An **Activity** is one screen. `MainActivity` is now the Home hub; the project list moved to
+  `ProjectsActivity`.
+- Every Activity must be declared in `AndroidManifest.xml`, or opening it crashes the app.
+  `exported="false"` means only this app can open it. `MainActivity` is `exported="true"` because the
+  phone's launcher has to open it.
+- An **Intent** is a request to Android. `new Intent(this, ProjectsActivity.class)` plus
+  `startActivity` means "open that screen". The new screen goes on top of a stack, and the back button
+  pops it, which returns to Home with no extra code.
+- A **click listener** is code handed to a button to run later, when it is tapped. `v -> ...` is a
+  lambda, a short way to write that code.
+- A **Toast** is a short popup message. Used for the four screens not built yet.
+- A checked box is forgotten after going back to Home: the list is created again in `onCreate` every
+  time the screen opens, and nothing is saved. Saving it is Firestore's job.
+
+## Decision: the study agent (2026-12-14)
+
+The app's standout feature is an AI agent that acts inside the app (details in
+`docs/architecture.md`, section 3). Order of work: Firebase with Projects and Exams in December, then
+the other screens and the agent in January.
+
+A chatbot only answers with text. An **agent** can also ask the app to run functions, and our code
+decides what each function does.
+
+Still to check:
+- Ask the mentor whether it counts for the bagrut bonus.
+- Age terms and free-tier limits of the Google AI service. It may need a parent's or the school's
+  account.
+
+## Concept: Firebase and Firestore (2026-12-15)
+
+- A **cloud database** stores data on a server instead of only on the phone, so it survives closing or
+  reinstalling the app and can be seen from the Firebase console.
+- **Firestore** organizes data as **collections** (folders) of **documents** (files). A document holds
+  fields, each a name and a value, like a `Map`. A document can hold its own sub-collections.
+- `google-services.json` tells the app which Firebase project is its own. The **google-services Gradle
+  plugin** reads it when the app is built.
+- A **library** is code someone else wrote that the app uses, listed under `dependencies`. The
+  **Firebase BoM** picks matching versions for all Firebase libraries.
+- Writing is **asynchronous**: `set(...)` returns immediately and the app keeps running. Later, either
+  the success listener or the failure listener is called. Waiting on the spot would freeze the screen.
+- With no internet, Firestore keeps the write on the phone and sends it later, so neither listener is
+  called until the server answers.
+- First test (15 Dec): the app saved `test/connection` and it showed up in the console. That code has
+  since been removed.
+
+## Concept: reading and changing data (2026-12-15)
+
+- **CRUD** = create, read, update, delete: `add`, `addSnapshotListener`, `update`, `delete`.
+- A **snapshot listener** runs once with the current data, then again after every change, even one made
+  in the console. The screen never asks "did anything change?".
+- The listener starts in `onStart` and is removed in `onStop`, so a hidden screen doesn't keep
+  downloading. These are part of the **Activity lifecycle**.
+- `toObjects(Project.class)` turns documents into Java objects. It needs an empty constructor, and the
+  getter names must match the field names (`isDone` matches `done`). `@DocumentId` puts the document's
+  name into `id`, which `update` and `delete` need.
+- The app no longer changes its own list. It changes the database, and the listener updates the list.
+- An **interface** (`ProjectAdapter.Listener`) lets the adapter report a tap without knowing what the
+  screen will do with it. The adapter draws; the Activity talks to Firestore.
+- `notifyDataSetChanged()` redraws the whole list. Simple, and fine for a short list.
+- `onSaveInstanceState` keeps a value when the screen is rebuilt, such as on rotation.
+- A field with the wrong type in the console (for example `done` as text) crashes the app, and a
+  document with no `dueDate` doesn't appear, because the list is sorted by it.
+
+## Concept: sign-in and Security Rules (2026-12-15)
+
+- **Authentication** answers "who are you?". **Authorization** answers "what may you do?".
+- **Anonymous sign-in** gives each installation a user id (`uid`) with no name or password. Uninstalling
+  the app loses that id, and with it access to the data.
+- Data is stored at `users/{uid}/projects`.
+- **Security Rules** (`firestore.rules`) run on Google's server, not in the app. That matters: someone
+  can change an app or skip it and call the database directly, but cannot skip the rules.
+- The rule: allowed only if signed in **and** your `uid` equals the `{userId}` in the path.
+- Editing `firestore.rules` changes nothing until it is published in the console.
+- `google-services.json` and its API key only say which project to talk to. They are not a password;
+  the rules are what protect the data.
+- Rules published and tested on 15 Dec: a user can read and write their own data (allowed). Another
+  user, or someone not signed in, gets error 403 (refused).
+
 ## Open threads / next steps
 
 - **Still needs to happen:** get the finalized diagram into `Student Hub.docx` (the real project book)
   — redraw in draw.io (the sprint doc's suggested tool) or export/screenshot the Mermaid version. This
   is the one sprint-doc requirement not yet done — everything else in Submission 2's engineering task
   is complete and pushed.
-- Once that's done: split `MainActivity` into the 5-square Home hub + a dedicated `ProjectsActivity`
-  holding today's list (currently `MainActivity` shows the Projects list directly — it isn't the hub
-  yet). Then build the other 4 screens (`WeeklyScheduleActivity`/`ExamsActivity`/`GradesActivity`/
+- The Home hub + `ProjectsActivity` split is done. Still to build: the other 4 screens (`WeeklyScheduleActivity`/`ExamsActivity`/`GradesActivity`/
   `PomodoroActivity`) using the same Big 4 pattern, one at a time — none of their Model/Adapter classes
   exist in code yet, only in the diagram.
-- Eventually replace hardcoded dummy data with a real data source (sprint doc flags December as the
-  "connect to Firebase" sprint).
+- Projects is connected to Firestore with anonymous sign-in. Next: Exams.

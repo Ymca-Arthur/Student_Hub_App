@@ -33,4 +33,12 @@
 
     </LinearLayout>
 
+    <ImageButton
+        android:id="@+id/projectDeleteButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/delete"
+        android:src="@android:drawable/ic_menu_delete" />
+
 </LinearLayout>

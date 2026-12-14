@@ -11,14 +11,57 @@
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="24dp"
         android:layout_marginBottom="8dp"
-        android:text="Student Hub"
+        android:text="@string/app_name"
         android:textSize="32sp"
         android:textStyle="bold" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/projectRecyclerView"
+    <!-- 2 columns. layout_columnWeight="1" makes the two columns share the width equally. -->
+    <GridLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:columnCount="2">
+
+        <Button
+            android:id="@+id/projectsButton"
+            android:layout_width="0dp"
+            android:layout_height="120dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="8dp"
+            android:text="@string/projects" />
+
+        <Button
+            android:id="@+id/scheduleButton"
+            android:layout_width="0dp"
+            android:layout_height="120dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="8dp"
+            android:text="@string/weekly_schedule" />
+
+        <Button
+            android:id="@+id/examsButton"
+            android:layout_width="0dp"
+            android:layout_height="120dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="8dp"
+            android:text="@string/upcoming_exams" />
+
+        <Button
+            android:id="@+id/gradesButton"
+            android:layout_width="0dp"
+            android:layout_height="120dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="8dp"
+            android:text="@string/grades" />
+
+        <Button
+            android:id="@+id/pomodoroButton"
+            android:layout_width="0dp"
+            android:layout_height="120dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="8dp"
+            android:text="@string/pomodoro" />
+
+    </GridLayout>
 
 </LinearLayout>

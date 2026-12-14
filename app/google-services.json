@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "130424049450",
+    "project_id": "student-hub-ac760",
+    "storage_bucket": "student-hub-ac760.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:130424049450:android:8f2217d8ce9849ecdc5853",
+        "android_client_info": {
+          "package_name": "com.example.studenthubapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBN5WI5XMhj7Ors0AsPOUyvRHSpOfpLeF8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
