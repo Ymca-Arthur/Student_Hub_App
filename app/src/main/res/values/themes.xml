@@ -1,8 +1,42 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- One theme for light and dark: the colors come from values/colors.xml or
+         values-night/colors.xml, so nothing here has to change between the two. -->
     <style name="Base.Theme.StudentHubApp" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/hub_primary</item>
+        <item name="colorOnPrimary">@color/hub_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hub_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hub_on_primary_container</item>
+        <item name="colorSecondary">@color/hub_secondary</item>
+        <item name="colorOnSecondary">@color/hub_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hub_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hub_on_secondary_container</item>
+        <item name="colorTertiary">@color/hub_tertiary</item>
+        <item name="colorOnTertiary">@color/hub_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hub_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hub_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/hub_background</item>
+        <item name="colorOnBackground">@color/hub_on_surface</item>
+        <item name="colorSurface">@color/hub_surface</item>
+        <item name="colorOnSurface">@color/hub_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hub_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hub_on_surface_variant</item>
+        <item name="colorSurfaceContainerLow">@color/hub_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hub_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hub_surface_container_high</item>
+        <item name="colorOutline">@color/hub_outline</item>
+        <item name="colorOutlineVariant">@color/hub_outline_variant</item>
+        <item name="colorError">@color/hub_error</item>
+        <item name="colorOnError">@color/hub_on_error</item>
+        <item name="colorErrorContainer">@color/hub_error_container</item>
+        <item name="colorOnErrorContainer">@color/hub_on_error_container</item>
+
+        <!-- Every card and button in the app gets these looks without repeating them. -->
+        <item name="materialCardViewStyle">@style/Hub.Card</item>
+        <item name="materialButtonStyle">@style/Hub.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Hub.Button.Outlined</item>
+        <item name="textInputStyle">@style/Hub.TextInput</item>
+        <!-- Status bar icons follow the background: dark icons on the light theme. -->
+        <item name="android:windowLightStatusBar" tools:targetApi="m">@bool/hub_light_bars</item>
     </style>
 
     <style name="Theme.StudentHubApp" parent="Base.Theme.StudentHubApp" />

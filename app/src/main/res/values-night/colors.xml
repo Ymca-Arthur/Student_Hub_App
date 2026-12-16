@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark-mode values for the palette in values/colors.xml. -->
+<resources>
+    <color name="hub_primary">#8ECFE2</color>
+    <color name="hub_on_primary">#003543</color>
+    <color name="hub_primary_container">#0F4D5E</color>
+    <color name="hub_on_primary_container">#C7ECF6</color>
+
+    <color name="hub_secondary">#BCC8CE</color>
+    <color name="hub_on_secondary">#263238</color>
+    <color name="hub_secondary_container">#3D4A50</color>
+    <color name="hub_on_secondary_container">#D8E4EA</color>
+
+    <color name="hub_tertiary">#F1BD7E</color>
+    <color name="hub_on_tertiary">#4A2800</color>
+    <color name="hub_tertiary_container">#6A4410</color>
+    <color name="hub_on_tertiary_container">#FFDDB5</color>
+
+    <color name="hub_background">#121416</color>
+    <color name="hub_surface">#181B1D</color>
+    <color name="hub_on_surface">#E3E3E0</color>
+    <color name="hub_surface_variant">#3F4447</color>
+    <color name="hub_on_surface_variant">#BFC5C8</color>
+    <color name="hub_surface_container_low">#181A1C</color>
+    <color name="hub_surface_container">#1C1F21</color>
+    <color name="hub_surface_container_high">#24282A</color>
+    <color name="hub_outline">#899094</color>
+    <color name="hub_outline_variant">#33383B</color>
+
+    <color name="hub_error">#F2B8B5</color>
+    <color name="hub_on_error">#601410</color>
+    <color name="hub_error_container">#8C1D18</color>
+    <color name="hub_on_error_container">#F9DEDC</color>
+</resources>

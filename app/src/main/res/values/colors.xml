@@ -1,5 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The app's palette: "paper and ink" with one blue-teal accent.
+     values-night/colors.xml has the same names with dark-mode values, so the theme
+     picks the right one by itself. -->
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="hub_primary">#1F5F73</color>
+    <color name="hub_on_primary">#FFFFFF</color>
+    <color name="hub_primary_container">#D3E8EE</color>
+    <color name="hub_on_primary_container">#0B2F3A</color>
+
+    <color name="hub_secondary">#56636A</color>
+    <color name="hub_on_secondary">#FFFFFF</color>
+    <color name="hub_secondary_container">#E3E9EB</color>
+    <color name="hub_on_secondary_container">#1A2328</color>
+
+    <!-- A warm accent, used sparingly: countdowns and "now" highlights. -->
+    <color name="hub_tertiary">#8A5A1E</color>
+    <color name="hub_on_tertiary">#FFFFFF</color>
+    <color name="hub_tertiary_container">#F7E4CC</color>
+    <color name="hub_on_tertiary_container">#2E1A00</color>
+
+    <color name="hub_background">#FBFAF7</color>
+    <color name="hub_surface">#FFFFFF</color>
+    <color name="hub_on_surface">#1B1C1D</color>
+    <color name="hub_surface_variant">#ECEEEC</color>
+    <color name="hub_on_surface_variant">#5A6063</color>
+    <color name="hub_surface_container_low">#F7F6F2</color>
+    <color name="hub_surface_container">#F2F2EE</color>
+    <color name="hub_surface_container_high">#ECECE7</color>
+    <color name="hub_outline">#8A9093</color>
+    <color name="hub_outline_variant">#E1E3E1</color>
+
+    <color name="hub_error">#B3261E</color>
+    <color name="hub_on_error">#FFFFFF</color>
+    <color name="hub_error_container">#F9DEDC</color>
+    <color name="hub_on_error_container">#410E0B</color>
 </resources>
