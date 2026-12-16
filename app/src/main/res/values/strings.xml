@@ -4,7 +4,7 @@
     <string name="weekly_schedule">Weekly Schedule</string>
     <string name="upcoming_exams">Upcoming Exams</string>
     <string name="grades">Grades</string>
-    <string name="pomodoro">25-5</string>
+    <string name="pomodoro">Pomodoro</string>
     <string name="coming_soon">Coming soon</string>
     <string name="add_project">Add project</string>
     <string name="new_project">New project</string>
@@ -23,4 +23,12 @@
     <string name="load_failed">Could not load projects</string>
     <string name="no_projects">No projects yet</string>
     <string name="not_signed_in">Still connecting. Check your internet and try again.</string>
+    <!-- Edit mode, countdown, filter and summary on the projects screen -->
+    <string name="edit_project">Edit project</string>
+    <string name="project_details_countdown">Due %1$s (%2$s) · %3$s</string>
+    <string name="project_filter_all">All</string>
+    <string name="project_filter_open">Open</string>
+    <string name="project_filter_done">Done</string>
+    <string name="project_filter_empty">Nothing in this list</string>
+    <string name="project_summary">%1$d open · %2$d overdue</string>
 </resources>

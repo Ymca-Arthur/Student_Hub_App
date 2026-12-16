@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,10 +11,51 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="24dp"
-        android:layout_marginBottom="8dp"
         android:text="@string/projects"
         android:textSize="32sp"
         android:textStyle="bold" />
+
+    <!-- "3 open · 1 overdue". Filled in from Java every time the list changes. -->
+    <TextView
+        android:id="@+id/projectSummaryText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:textSize="14sp" />
+
+    <!-- Three buttons that act like one choice: only one can be pressed at a time
+         (singleSelection), and one must always be pressed (selectionRequired). -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/projectFilterGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        app:checkedButton="@+id/projectFilterAll"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <Button
+            android:id="@+id/projectFilterAll"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/project_filter_all" />
+
+        <Button
+            android:id="@+id/projectFilterOpen"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/project_filter_open" />
+
+        <Button
+            android:id="@+id/projectFilterDone"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/project_filter_done" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
 
     <TextView
         android:id="@+id/emptyText"

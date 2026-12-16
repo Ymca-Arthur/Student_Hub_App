@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings of the Pomodoro timer (PomodoroActivity) and the study statistics screen (StatsActivity). -->
+<resources>
+    <!-- Timer screen -->
+    <string name="timer_title">Pomodoro</string>
+    <string name="timer_phase_focus">Focus</string>
+    <string name="timer_phase_short_break">Short break</string>
+    <string name="timer_phase_long_break">Long break</string>
+    <string name="timer_block_counter">Block %1$d of %2$d</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_reset">Reset</string>
+    <string name="timer_skip">Skip</string>
+    <string name="timer_mode_25_5">25-5</string>
+    <string name="timer_mode_50_10">50-10</string>
+    <string name="timer_today_total">Today: %1$d min</string>
+    <string name="timer_open_stats">Statistics</string>
+    <string name="timer_general_subject">General</string>
+    <string name="timer_progress_description">Time left in this phase</string>
+    <string name="timer_focus_done_title">Focus block done</string>
+    <string name="timer_focus_done_text">%1$s: %2$d minutes saved. Time for a break.</string>
+    <string name="timer_break_done_title">Break is over</string>
+    <string name="timer_break_done_text">Press Start for the next focus block.</string>
+    <string name="timer_load_failed">Could not load study time</string>
+
+    <!-- Statistics screen -->
+    <string name="timer_stats_title">Study statistics</string>
+    <string name="timer_stats_week_total">This week: %1$s</string>
+    <string name="timer_stats_streak">%1$d-day streak</string>
+    <string name="timer_stats_no_streak">No streak yet</string>
+    <string name="timer_stats_sessions">%1$d focus blocks</string>
+    <string name="timer_stats_last_7_days">Last 7 days</string>
+    <string name="timer_stats_per_subject">Per subject</string>
+    <string name="timer_stats_empty">No study time this week yet. Start a Pomodoro block.</string>
+    <string name="timer_hours_minutes">%1$dh %2$02dm</string>
+    <string name="timer_minutes_only">%1$dm</string>
+
+    <!-- First letter of each day, Sunday first (the same order as Calendar.SUNDAY = 1 ... SATURDAY = 7). -->
+    <string-array name="timer_day_letters">
+        <item>S</item>
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+    </string-array>
+</resources>

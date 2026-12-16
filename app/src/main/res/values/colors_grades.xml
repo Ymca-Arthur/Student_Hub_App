@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Score colors in the grades list: red below 55, green from 90 (GradeAdapter). -->
+    <color name="grade_low">#FFC62828</color>
+    <color name="grade_high">#FF2E7D32</color>
+</resources>

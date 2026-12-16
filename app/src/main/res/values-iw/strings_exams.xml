@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exam_screen_title">מבחנים</string>
+    <string name="exam_add">הוספת מבחן</string>
+    <string name="exam_show_past">הצגת מבחנים שעברו</string>
+    <string name="exam_empty_upcoming">אין מבחנים קרובים</string>
+    <string name="exam_empty_past">אין מבחנים שעברו</string>
+    <string name="exam_load_failed">לא הצלחנו לטעון את המבחנים</string>
+    <string name="exam_details">%1$s · %2$s</string>
+    <string name="exam_next_study_day">יום הלמידה הבא: %1$s</string>
+    <string name="exam_delete_question">למחוק את המבחן ב%1$s?</string>
+    <string name="exam_notifications_off">התזכורות למבחנים כבויות. אפשר להפעיל התראות בהגדרות הטלפון.</string>
+
+    <string name="exam_new">מבחן חדש</string>
+    <string name="exam_edit_title">עריכת מבחן</string>
+    <string name="exam_pick_date">בחירת תאריך המבחן</string>
+    <string name="exam_topics_hint">מה החומר למבחן (לא חובה)</string>
+    <string name="exam_sessions_label">כמה ימי למידה לתכנן (0 = בלי תכנון)</string>
+    <string name="exam_sessions_too_many">עד %1$d ימי למידה</string>
+    <string name="exam_date_missing">בחרו את תאריך המבחן</string>
+    <string name="exam_date_in_past">התאריך הזה כבר עבר</string>
+    <string name="exam_plan_result">תוכננו %1$d ימי למידה</string>
+    <string name="exam_plan_none">המבחן קרוב מדי כדי לתכנן ימי למידה</string>
+
+    <string name="exam_reminder_tomorrow_title">מחר מבחן: %1$s</string>
+    <string name="exam_reminder_tomorrow_text">הכינו את מה שצריך ולכו לישון בזמן. בהצלחה!</string>
+    <string name="exam_reminder_study_title">יום למידה ל%1$s</string>
+    <string name="exam_reminder_study_text">המבחן בעוד %1$d ימים.</string>
+    <string name="exam_reminder_study_text_tomorrow">המבחן מחר.</string>
+    <string name="exam_reminder_fallback_title">תזכורת למבחן</string>
+</resources>

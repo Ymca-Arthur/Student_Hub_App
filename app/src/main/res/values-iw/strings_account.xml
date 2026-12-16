@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_title">חשבון</string>
+    <string name="account_status_guest">אתם משתמשים בחשבון אורח. הנתונים שלכם נמצאים רק בחשבון של הטלפון הזה.</string>
+    <string name="account_status_signed_in">מחוברים בתור %1$s</string>
+    <string name="account_status_connecting">מתחברים…</string>
+    <string name="account_email_hint">אימייל</string>
+    <string name="account_password_hint">סיסמה (לפחות 6 תווים)</string>
+    <string name="account_email_invalid">כתבו כתובת אימייל תקינה</string>
+    <string name="account_password_short">הסיסמה צריכה לפחות %1$d תווים</string>
+    <string name="account_create">יצירת חשבון (שומר את הנתונים)</string>
+    <string name="account_created">החשבון נוצר. הנתונים שלכם שמורים עכשיו עם האימייל הזה.</string>
+    <string name="account_sign_in">כניסה לחשבון קיים</string>
+    <string name="account_sign_in_warning">תעברו לחשבון ההוא. כל מה שיצרתם כאורחים בטלפון הזה לא יעבור אליו, ולא תוכלו לחזור אליו. להמשיך?</string>
+    <string name="account_signed_in">נכנסתם לחשבון</string>
+    <string name="account_forgot">שכחתי סיסמה</string>
+    <string name="account_reset_sent">שלחנו קישור לאיפוס אל %1$s</string>
+    <string name="account_sign_out">יציאה מהחשבון</string>
+    <string name="account_sign_out_question">לצאת מהחשבון? הנתונים נשארים בחשבון שלכם, ואפשר להיכנס שוב עם האימייל.</string>
+    <string name="account_sign_out_guest_warning">אתם אורחים. אם תצאו, כל הנתונים בחשבון האורח יימחקו לתמיד. כדי לשמור אותם, צרו קודם חשבון. לצאת בכל זאת?</string>
+</resources>

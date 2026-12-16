@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grade_add">הוספת ציון</string>
+    <string name="grade_none">עוד אין ציונים</string>
+    <string name="grade_load_failed">לא הצלחנו לטעון את הציונים</string>
+    <string name="grade_average_label">ממוצע משוקלל</string>
+    <string name="grade_no_average">–</string>
+    <string name="grade_add_to_see_average">הוסיפו ציון כדי לראות את הממוצע</string>
+    <string name="grade_total_weight">משקל כולל: %1$s</string>
+    <string name="grade_row_details">משקל %1$s · %2$s · %3$s</string>
+    <string name="grade_delete_name">%1$s %2$s</string>
+
+    <string name="grade_new_title">ציון חדש</string>
+    <string name="grade_edit_title">עריכת ציון</string>
+    <string name="grade_score_hint">ציון (0–100)</string>
+    <string name="grade_weight_hint">משקל</string>
+    <string name="grade_weight_explain">משקל: כמה הציון הזה שווה. כתבו את מספר יחידות הלימוד (5 למקצוע של 5 יחידות), או 1 אם כל הציונים שווים.</string>
+    <string name="grade_pick_date">בחירת תאריך</string>
+    <string name="grade_score_invalid">כתבו מספר בין 0 ל-100</string>
+    <string name="grade_weight_invalid">כתבו מספר גדול מ-0</string>
+
+    <string name="grade_what_do_i_need">כמה אני צריך?</string>
+    <string name="grade_calculate">חישוב</string>
+    <string name="grade_close">סגירה</string>
+    <string name="grade_dialog_no_grades">עוד אין לכם ציונים, אז הציון הבא יהיה הממוצע שלכם.</string>
+    <string name="grade_dialog_current">הממוצע שלכם עכשיו: %1$s (משקל כולל %2$s)</string>
+    <string name="grade_target_hint">הממוצע שאתם רוצים</string>
+    <string name="grade_next_weight_hint">משקל הציון הבא</string>
+    <string name="grade_needed_result">צריך %1$s בציון הבא (משקל %2$s) כדי להגיע ל-%3$s.</string>
+    <string name="grade_needed_impossible">הייתם צריכים %1$s, ולכן אי אפשר להגיע ל-%2$s עם ציון אחד במשקל %3$s. נסו יעד נמוך יותר או משקל גדול יותר.</string>
+    <string name="grade_needed_already">אתם כבר שם: כל ציון בפעם הבאה ישאיר את הממוצע שלכם על %1$s או יותר.</string>
+</resources>

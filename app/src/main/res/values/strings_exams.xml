@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts for the exams screens and exam reminders. Hebrew: values-iw/strings_exams.xml -->
+<resources>
+    <string name="exam_screen_title">Exams</string>
+    <string name="exam_add">Add exam</string>
+    <string name="exam_show_past">Show past exams</string>
+    <string name="exam_empty_upcoming">No upcoming exams</string>
+    <string name="exam_empty_past">No past exams</string>
+    <string name="exam_load_failed">Could not load exams</string>
+    <string name="exam_details">%1$s · %2$s</string>
+    <string name="exam_next_study_day">Next study day: %1$s</string>
+    <string name="exam_delete_question">Delete the %1$s exam?</string>
+    <string name="exam_notifications_off">Exam reminders are off. You can allow notifications in the phone\'s settings.</string>
+
+    <string name="exam_new">New exam</string>
+    <string name="exam_edit_title">Edit exam</string>
+    <string name="exam_pick_date">Pick exam date</string>
+    <string name="exam_topics_hint">What the exam covers (optional)</string>
+    <string name="exam_sessions_label">Study days to plan (0 = no plan)</string>
+    <string name="exam_sessions_too_many">Up to %1$d study days</string>
+    <string name="exam_date_missing">Pick the exam date</string>
+    <string name="exam_date_in_past">That date has already passed</string>
+    <string name="exam_plan_result">Planned %1$d study days</string>
+    <string name="exam_plan_none">The exam is too close to plan study days</string>
+
+    <string name="exam_reminder_tomorrow_title">Exam tomorrow: %1$s</string>
+    <string name="exam_reminder_tomorrow_text">Pack what you need and get a good night\'s sleep. Good luck!</string>
+    <string name="exam_reminder_study_title">Study day for %1$s</string>
+    <string name="exam_reminder_study_text">The exam is in %1$d days.</string>
+    <string name="exam_reminder_study_text_tomorrow">The exam is tomorrow.</string>
+    <string name="exam_reminder_fallback_title">Exam reminder</string>
+</resources>

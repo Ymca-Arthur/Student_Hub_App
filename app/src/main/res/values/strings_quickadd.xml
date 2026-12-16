@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the quick add screen (QuickAddActivity). -->
+<resources>
+    <string name="quickadd_title">Quick add</string>
+    <string name="quickadd_help">Write one line, in Hebrew or English, the way you would text a friend. For example: \"math test on tuesday\", \"history homework due 5/1\", \"got 92 in chemistry\".</string>
+    <string name="quickadd_hint">e.g. מבחן במתמטיקה ב-12/1</string>
+    <string name="quickadd_read">Read it</string>
+    <string name="quickadd_not_understood">Couldn\'t tell if this is an exam, a project or a grade. Try a word like \"test\", \"homework\" or \"got 90\".</string>
+    <string name="quickadd_type_exam">Exam</string>
+    <string name="quickadd_type_project">Project</string>
+    <string name="quickadd_type_grade">Grade</string>
+    <string name="quickadd_preview">%1$s · %2$s · %3$s</string>
+    <string name="quickadd_preview_grade">%1$s %2$s · %3$s · %4$s</string>
+    <string name="quickadd_no_date">no date yet</string>
+    <string name="quickadd_no_subject">no subject</string>
+    <string name="quickadd_set_date">Set date</string>
+    <string name="quickadd_change_date">Change date</string>
+    <string name="quickadd_text_changed">The text changed, so we read it again. Check and save.</string>
+    <string name="quickadd_subject_missing">Add the subject to the sentence, e.g. \"in math\"</string>
+    <string name="quickadd_date_missing">Pick a date first</string>
+    <string name="quickadd_saved">Saved</string>
+</resources>

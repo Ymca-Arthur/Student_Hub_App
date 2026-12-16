@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- School days, Sunday to Friday (no Saturday: Shabbat). Row 0 is Sunday = Calendar.SUNDAY (1). -->
+<resources>
+    <!-- Short names for the 6 tabs, so they fit across a phone screen. -->
+    <string-array name="lesson_day_short_names">
+        <item>Sun</item>
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+    </string-array>
+    <!-- Full names for the day Spinner on the form. -->
+    <string-array name="lesson_day_names">
+        <item>Sunday</item>
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+    </string-array>
+</resources>

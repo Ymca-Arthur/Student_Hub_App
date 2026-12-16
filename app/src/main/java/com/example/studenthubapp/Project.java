@@ -47,4 +47,12 @@ public class Project {
     public String getFramework() {
         return framework;
     }
+
+    /**
+     * Used by the edit screen: a new Project object starts as "not done", so when we save an edited
+     * project with .set() we copy the old done value back in. Otherwise editing would un-tick it.
+     */
+    public void setDone(boolean done) {
+        this.done = done;
+    }
 }

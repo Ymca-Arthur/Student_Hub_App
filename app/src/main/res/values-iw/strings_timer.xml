@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Timer screen -->
+    <string name="timer_title">פומודורו</string>
+    <string name="timer_phase_focus">ריכוז</string>
+    <string name="timer_phase_short_break">הפסקה קצרה</string>
+    <string name="timer_phase_long_break">הפסקה ארוכה</string>
+    <string name="timer_block_counter">בלוק %1$d מתוך %2$d</string>
+    <string name="timer_start">התחלה</string>
+    <string name="timer_pause">השהיה</string>
+    <string name="timer_reset">איפוס</string>
+    <string name="timer_skip">דילוג</string>
+    <string name="timer_mode_25_5">25-5</string>
+    <string name="timer_mode_50_10">50-10</string>
+    <string name="timer_today_total">היום: %1$d דקות</string>
+    <string name="timer_open_stats">סטטיסטיקה</string>
+    <string name="timer_general_subject">כללי</string>
+    <string name="timer_progress_description">הזמן שנשאר בשלב הזה</string>
+    <string name="timer_focus_done_title">בלוק הריכוז הסתיים</string>
+    <string name="timer_focus_done_text">%1$s: נשמרו %2$d דקות. זמן להפסקה.</string>
+    <string name="timer_break_done_title">ההפסקה נגמרה</string>
+    <string name="timer_break_done_text">לחצו על התחלה לבלוק הריכוז הבא.</string>
+    <string name="timer_load_failed">לא הצלחנו לטעון את זמן הלמידה</string>
+
+    <!-- Statistics screen -->
+    <string name="timer_stats_title">סטטיסטיקת למידה</string>
+    <string name="timer_stats_week_total">השבוע: %1$s</string>
+    <string name="timer_stats_streak">רצף של %1$d ימים</string>
+    <string name="timer_stats_no_streak">עדיין אין רצף</string>
+    <string name="timer_stats_sessions">%1$d בלוקי ריכוז</string>
+    <string name="timer_stats_last_7_days">7 הימים האחרונים</string>
+    <string name="timer_stats_per_subject">לפי מקצוע</string>
+    <string name="timer_stats_empty">עדיין אין זמן למידה השבוע. התחילו בלוק פומודורו.</string>
+    <string name="timer_hours_minutes">%1$d ש׳ %2$02d ד׳</string>
+    <string name="timer_minutes_only">%1$d ד׳</string>
+
+    <string-array name="timer_day_letters">
+        <item>א</item>
+        <item>ב</item>
+        <item>ג</item>
+        <item>ד</item>
+        <item>ה</item>
+        <item>ו</item>
+        <item>ש</item>
+    </string-array>
+</resources>

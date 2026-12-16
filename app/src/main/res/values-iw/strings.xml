@@ -3,7 +3,7 @@
     <string name="weekly_schedule">מערכת שעות</string>
     <string name="upcoming_exams">מבחנים קרובים</string>
     <string name="grades">ציונים</string>
-    <string name="pomodoro">25-5</string>
+    <string name="pomodoro">פומודורו</string>
     <string name="coming_soon">בקרוב</string>
     <string name="add_project">הוספת פרויקט</string>
     <string name="new_project">פרויקט חדש</string>
@@ -22,4 +22,12 @@
     <string name="load_failed">לא הצלחנו לטעון את הפרויקטים</string>
     <string name="no_projects">עוד אין פרויקטים</string>
     <string name="not_signed_in">עדיין מתחברים. בדקו את האינטרנט ונסו שוב.</string>
+    <!-- Edit mode, countdown, filter and summary on the projects screen -->
+    <string name="edit_project">עריכת פרויקט</string>
+    <string name="project_details_countdown">הגשה %1$s (%2$s) · %3$s</string>
+    <string name="project_filter_all">הכל</string>
+    <string name="project_filter_open">פתוחים</string>
+    <string name="project_filter_done">הושלמו</string>
+    <string name="project_filter_empty">אין כאן כלום</string>
+    <string name="project_summary">%1$d פתוחים · %2$d באיחור</string>
 </resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quickadd_title">הוספה מהירה</string>
+    <string name="quickadd_help">כתבו שורה אחת, בעברית או באנגלית, כמו הודעה לחבר. למשל: \"מבחן במתמטיקה ביום שלישי\", \"עבודה בהיסטוריה להגיש ב-5/1\", \"קיבלתי 92 בכימיה\".</string>
+    <string name="quickadd_hint">למשל: מבחן במתמטיקה ב-12/1</string>
+    <string name="quickadd_read">קריאה</string>
+    <string name="quickadd_not_understood">לא הצלחנו להבין אם זה מבחן, עבודה או ציון. נסו מילה כמו \"מבחן\", \"עבודה\" או \"קיבלתי 90\".</string>
+    <string name="quickadd_type_exam">מבחן</string>
+    <string name="quickadd_type_project">עבודה</string>
+    <string name="quickadd_type_grade">ציון</string>
+    <string name="quickadd_preview">%1$s · %2$s · %3$s</string>
+    <string name="quickadd_preview_grade">%1$s %2$s · %3$s · %4$s</string>
+    <string name="quickadd_no_date">עדיין בלי תאריך</string>
+    <string name="quickadd_no_subject">בלי מקצוע</string>
+    <string name="quickadd_set_date">בחירת תאריך</string>
+    <string name="quickadd_change_date">שינוי תאריך</string>
+    <string name="quickadd_text_changed">הטקסט השתנה, אז קראנו אותו שוב. בדקו ושמרו.</string>
+    <string name="quickadd_subject_missing">הוסיפו את המקצוע למשפט, למשל \"במתמטיקה\"</string>
+    <string name="quickadd_date_missing">בחרו קודם תאריך</string>
+    <string name="quickadd_saved">נשמר</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lesson_add">הוספת שיעור</string>
+    <string name="lesson_new_title">שיעור חדש</string>
+    <string name="lesson_edit_title">עריכת שיעור</string>
+    <string name="lesson_empty">אין שיעורים ביום הזה</string>
+    <string name="lesson_load_failed">לא הצלחנו לטעון את המערכת</string>
+    <string name="lesson_now">עכשיו</string>
+    <string name="lesson_time_range">%1$s–%2$s</string>
+    <string name="lesson_room_label">חדר %1$s</string>
+    <string name="lesson_room_and_teacher">%1$s · %2$s</string>
+    <string name="lesson_duration">%1$d ש׳ %2$d ד׳</string>
+    <string name="lesson_summary">%1$s · %2$s</string>
+    <string name="lesson_day_label">יום</string>
+    <string name="lesson_pick_start">בחירת שעת התחלה</string>
+    <string name="lesson_pick_end">בחירת שעת סיום</string>
+    <string name="lesson_start_value">מתחיל ב־%1$s</string>
+    <string name="lesson_end_value">נגמר ב־%1$s</string>
+    <string name="lesson_room_hint">חדר (לא חובה)</string>
+    <string name="lesson_teacher_hint">מורה (לא חובה)</string>
+    <string name="lesson_times_missing">בחרו שעת התחלה ושעת סיום</string>
+    <string name="lesson_end_before_start">השיעור צריך להיגמר אחרי שהוא מתחיל</string>
+
+    <plurals name="lesson_count">
+        <item quantity="one">שיעור אחד</item>
+        <item quantity="two">%1$d שיעורים</item>
+        <item quantity="many">%1$d שיעורים</item>
+        <item quantity="other">%1$d שיעורים</item>
+    </plurals>
+</resources>

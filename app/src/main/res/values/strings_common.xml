@@ -3,7 +3,7 @@
      Android merges every file in res/values into one list. -->
 <resources>
     <string name="channel_reminders">Reminders</string>
-    <string name="channel_timer">25-5 timer</string>
+    <string name="channel_timer">Pomodoro timer</string>
     <string name="subject_hint">Subject</string>
     <string name="subject_missing">Write a subject</string>
     <string name="edit">Edit</string>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings of the weekly schedule screens (ScheduleActivity, AddLessonActivity). -->
+<resources>
+    <string name="lesson_add">Add lesson</string>
+    <string name="lesson_new_title">New lesson</string>
+    <string name="lesson_edit_title">Edit lesson</string>
+    <string name="lesson_empty">No lessons on this day</string>
+    <string name="lesson_load_failed">Could not load the timetable</string>
+    <string name="lesson_now">Now</string>
+    <string name="lesson_time_range">%1$s–%2$s</string>
+    <string name="lesson_room_label">Room %1$s</string>
+    <string name="lesson_room_and_teacher">%1$s · %2$s</string>
+    <string name="lesson_duration">%1$dh %2$dm</string>
+    <string name="lesson_summary">%1$s · %2$s</string>
+    <string name="lesson_day_label">Day</string>
+    <string name="lesson_pick_start">Pick start time</string>
+    <string name="lesson_pick_end">Pick end time</string>
+    <string name="lesson_start_value">Starts at %1$s</string>
+    <string name="lesson_end_value">Ends at %1$s</string>
+    <string name="lesson_room_hint">Room (optional)</string>
+    <string name="lesson_teacher_hint">Teacher (optional)</string>
+    <string name="lesson_times_missing">Pick a start time and an end time</string>
+    <string name="lesson_end_before_start">The lesson must end after it starts</string>
+
+    <!-- Plurals: Android picks the right form for the number ("1 lesson", "5 lessons"). -->
+    <plurals name="lesson_count">
+        <item quantity="one">%1$d lesson</item>
+        <item quantity="other">%1$d lessons</item>
+    </plurals>
+</resources>

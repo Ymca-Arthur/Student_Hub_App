@@ -10,7 +10,9 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+        <!-- Says "New project" or, in edit mode, "Edit project" (set from Java). -->
         <TextView
+            android:id="@+id/addProjectHeading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
@@ -35,31 +37,9 @@
             android:layout_marginTop="16dp"
             android:text="@string/pick_date" />
 
-        <RadioGroup
-            android:id="@+id/frameworkGroup"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp">
-
-            <RadioButton
-                android:id="@+id/schoolRadio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="true"
-                android:text="@string/framework_school" />
-
-            <RadioButton
-                android:id="@+id/courseRadio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/framework_course" />
-
-            <RadioButton
-                android:id="@+id/externalRadio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/framework_external" />
-        </RadioGroup>
+        <!-- School / Academic course / External class, shared with the other forms.
+             The ids inside (frameworkGroup, schoolRadio...) are the same as before. -->
+        <include layout="@layout/include_framework_group" />
 
         <Button
             android:id="@+id/saveButton"
