@@ -1,28 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The same 3 choices are used on several forms, so they live in one file and are <include>d. -->
-<RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/frameworkGroup"
+<!-- The same 3 choices are used on several forms, so they live in one file and are <include>d.
+     A small label sits above the choices. The ids inside (frameworkGroup, schoolRadio...) are the
+     same as before, so findViewById(R.id.frameworkGroup) still finds the RadioGroup.
+     The buttons are stacked (vertical) because three long labels do not fit side by side on a phone. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="16dp"
-    android:orientation="horizontal">
+    android:orientation="vertical">
 
-    <RadioButton
-        android:id="@+id/schoolRadio"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:checked="true"
-        android:text="@string/framework_school" />
+    <TextView
+        style="@style/Hub.SectionLabel"
+        android:text="@string/ui_framework_label" />
 
-    <RadioButton
-        android:id="@+id/courseRadio"
-        android:layout_width="wrap_content"
+    <RadioGroup
+        android:id="@+id/frameworkGroup"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/framework_course" />
+        android:orientation="vertical">
 
-    <RadioButton
-        android:id="@+id/externalRadio"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/framework_external" />
-</RadioGroup>
+        <RadioButton
+            android:id="@+id/schoolRadio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:minHeight="48dp"
+            android:text="@string/framework_school" />
+
+        <RadioButton
+            android:id="@+id/courseRadio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/framework_course" />
+
+        <RadioButton
+            android:id="@+id/externalRadio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/framework_external" />
+    </RadioGroup>
+
+</LinearLayout>

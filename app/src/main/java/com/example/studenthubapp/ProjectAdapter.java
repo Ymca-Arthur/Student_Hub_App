@@ -7,7 +7,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -90,8 +89,9 @@ public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.ProjectV
         // (colorError), so it also looks right in dark mode.
         boolean overdue = days < 0 && !project.isDone();
         if (overdue) {
+            // (colorError is declared by the AppCompat library, so its id is in androidx.appcompat.R.)
             holder.detailsText.setTextColor(MaterialColors.getColor(
-                    holder.detailsText, com.google.android.material.R.attr.colorError));
+                    holder.detailsText, androidx.appcompat.R.attr.colorError));
         } else {
             holder.detailsText.setTextColor(holder.normalDetailsColors);
         }
@@ -132,7 +132,7 @@ public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.ProjectV
         final TextView titleText;
         final TextView detailsText;
         final CheckBox doneCheckbox;
-        final ImageButton deleteButton;
+        final View deleteButton; // View: we only need setOnClickListener, so any kind of button works
         // The normal text colour of the date line, kept so a row can go back from red.
         final ColorStateList normalDetailsColors;
 

@@ -1,46 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The inside of the "What do I need?" dialog. GradesActivity inflates it in code. -->
+<!-- The inside of the "What do I need?" dialog. GradesActivity inflates it in code.
+     Each text field is a TextInputLayout (the outlined box with the floating label) around a
+     TextInputEditText (the part you type in). The id is on the inner part, which is an EditText. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingStart="24dp"
-    android:paddingTop="8dp"
-    android:paddingEnd="24dp">
+    android:paddingStart="@dimen/space_xl"
+    android:paddingTop="@dimen/space_s"
+    android:paddingEnd="@dimen/space_xl">
 
     <TextView
         android:id="@+id/gradeDialogCurrentText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="14sp" />
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
-    <EditText
-        android:id="@+id/gradeDialogTargetInput"
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:autofillHints=""
-        android:hint="@string/grade_target_hint"
-        android:inputType="numberDecimal"
-        android:minHeight="48dp" />
+        android:layout_marginTop="@dimen/space_l"
+        android:hint="@string/grade_target_hint">
 
-    <EditText
-        android:id="@+id/gradeDialogWeightInput"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/gradeDialogTargetInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:inputType="numberDecimal" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:autofillHints=""
-        android:hint="@string/grade_next_weight_hint"
-        android:inputType="numberDecimal"
-        android:minHeight="48dp"
-        android:text="@string/grade_weight_default" />
+        android:layout_marginTop="@dimen/space_m"
+        android:hint="@string/grade_next_weight_hint">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/gradeDialogWeightInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:inputType="numberDecimal"
+            android:text="@string/grade_weight_default" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <TextView
         android:id="@+id/gradeDialogResultText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textSize="16sp"
-        android:textStyle="bold"
+        android:layout_marginTop="@dimen/space_l"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
+        android:textColor="?attr/colorOnSurface"
         android:visibility="gone" />
 
 </LinearLayout>

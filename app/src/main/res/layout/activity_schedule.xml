@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The root gets the system-bar padding from Java, so the side padding lives on the inner layout. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
@@ -6,55 +7,60 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="8dp"
-        android:text="@string/weekly_schedule"
-        android:textSize="32sp"
-        android:textStyle="bold" />
-
-    <!-- One tab per school day. "fixed" + "fill" share the width equally, so all 6 days fit. -->
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/lessonTabLayout"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:tabGravity="fill"
-        app:tabMode="fixed" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding">
 
-    <TextView
-        android:id="@+id/lessonSummaryText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="8dp"
-        android:textSize="14sp"
-        android:visibility="gone" />
+        <TextView
+            style="@style/Hub.PageTitle"
+            android:layout_marginBottom="@dimen/space_m"
+            android:text="@string/weekly_schedule" />
 
-    <TextView
-        android:id="@+id/lessonEmptyText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="32dp"
-        android:text="@string/lesson_empty"
-        android:textSize="16sp"
-        android:visibility="gone" />
+        <!-- One tab per school day. "fixed" + "fill" share the width equally, so all 6 days fit.
+             The background is see-through so the tabs sit on the page instead of on a grey bar. -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/lessonTabLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            app:tabGravity="fill"
+            app:tabMode="fixed" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/lessonRecyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="8dp" />
+        <TextView
+            android:id="@+id/lessonSummaryText"
+            style="@style/Hub.PageSubtitle"
+            android:layout_marginTop="@dimen/space_m"
+            android:layout_marginBottom="0dp"
+            android:visibility="gone" />
 
-    <Button
-        android:id="@+id/addLessonButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:text="@string/lesson_add" />
+        <TextView
+            android:id="@+id/lessonEmptyText"
+            style="@style/Hub.EmptyText"
+            android:gravity="center"
+            android:text="@string/lesson_empty"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/lessonRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingTop="@dimen/space_s"
+            android:paddingBottom="@dimen/space_l" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/addLessonButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:layout_marginBottom="@dimen/space_l"
+            android:text="@string/lesson_add"
+            app:icon="@drawable/ic_add" />
+
+    </LinearLayout>
 
 </LinearLayout>

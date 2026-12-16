@@ -126,6 +126,10 @@ public class ScheduleActivity extends AppCompatActivity implements ScheduleAdapt
      */
     private void listenToSelectedDay() {
         stopListening(); // a listener for the previous tab must not keep running
+        if (!FirestorePaths.isSignedIn()) {
+            finish(); // every screen needs a signed-in user; MainActivity signs in first
+            return;
+        }
         final int day = selectedDay;
         registration = FirestorePaths.schedule()
                 .whereEqualTo("dayOfWeek", day)

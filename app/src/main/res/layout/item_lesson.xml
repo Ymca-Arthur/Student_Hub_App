@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One lesson row. The card gives the row rounded corners and a touch ripple;
-     the inner LinearLayout gets a coloured background when the lesson is happening now. -->
+<!-- One lesson row: a flat outlined card (Hub.Card from the theme) with its own touch ripple.
+     The inner LinearLayout (lessonRowLayout) gets a colored background from Java when the
+     lesson is happening now. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="16dp"
-    android:layout_marginTop="4dp"
-    android:layout_marginEnd="16dp"
-    android:layout_marginBottom="4dp"
+    android:layout_marginTop="@dimen/space_xs"
+    android:layout_marginBottom="@dimen/space_xs"
     android:clickable="true"
     android:focusable="true">
 
@@ -17,7 +17,10 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:paddingStart="@dimen/space_l"
+        android:paddingTop="@dimen/space_m"
+        android:paddingEnd="@dimen/space_xs"
+        android:paddingBottom="@dimen/space_m">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -25,6 +28,7 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
+            <!-- "08:00 - 08:45" and, for the current lesson, the "Now" label beside it. -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -34,34 +38,34 @@
                     android:id="@+id/lessonTimeText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="14sp" />
+                    android:fontFeatureSettings="tnum"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
 
                 <TextView
                     android:id="@+id/lessonNowLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="@dimen/space_s"
                     android:text="@string/lesson_now"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
                     android:textColor="?attr/colorPrimary"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
                     android:visibility="gone" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/lessonSubjectText"
+                style="@style/Hub.RowTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="@dimen/space_xs" />
 
             <TextView
                 android:id="@+id/lessonDetailsText"
+                style="@style/Hub.RowDetail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textSize="13sp" />
+                android:layout_marginTop="@dimen/space_xs" />
         </LinearLayout>
 
         <ImageButton
@@ -70,7 +74,8 @@
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/delete"
-            android:src="@android:drawable/ic_menu_delete" />
+            android:src="@drawable/ic_delete"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
     </LinearLayout>
 

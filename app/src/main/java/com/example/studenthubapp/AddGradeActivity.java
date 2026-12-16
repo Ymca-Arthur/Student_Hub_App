@@ -8,6 +8,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -126,6 +127,11 @@ public class AddGradeActivity extends AppCompatActivity {
     }
 
     private void save() {
+        if (!FirestorePaths.isSignedIn()) {
+            // Saving needs the user's id (FirestorePaths). Rare: only if sign-in was lost.
+            Toast.makeText(this, R.string.not_signed_in, Toast.LENGTH_LONG).show();
+            return;
+        }
         String subject = subjectInput.getText().toString().trim();
         if (subject.isEmpty()) {
             subjectInput.setError(getString(R.string.subject_missing));

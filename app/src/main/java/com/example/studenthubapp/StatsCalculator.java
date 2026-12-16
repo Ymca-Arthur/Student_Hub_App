@@ -82,6 +82,9 @@ public class StatsCalculator {
      * yet: the streak is still 3.
      */
     public static int streakDays(Set<String> datesWithStudy, String today) {
+        if (DateUtils.parse(today) == null) {
+            return 0; // not a date: addDays would return the same text and the loop would never end
+        }
         String day = today;
         if (!datesWithStudy.contains(today)) {
             day = DateUtils.addDays(today, -1);

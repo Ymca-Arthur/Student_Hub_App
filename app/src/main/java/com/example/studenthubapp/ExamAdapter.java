@@ -5,7 +5,6 @@ import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -71,8 +70,9 @@ public class ExamAdapter extends RecyclerView.Adapter<ExamAdapter.ExamViewHolder
         holder.countdownText.setText(countdown(context, days));
         if (days >= 0 && days <= 3) {
             // colorError is the theme's "warning red", so it also looks right in dark mode.
+            // The attribute is declared by the AppCompat library, so its id is in androidx.appcompat.R.
             holder.countdownText.setTextColor(MaterialColors.getColor(holder.countdownText,
-                    com.google.android.material.R.attr.colorError));
+                    androidx.appcompat.R.attr.colorError));
         } else {
             // Rows are reused, so put the normal color back (this row may have been red before).
             holder.countdownText.setTextColor(holder.normalCountdownColors);
@@ -138,7 +138,7 @@ public class ExamAdapter extends RecyclerView.Adapter<ExamAdapter.ExamViewHolder
         final TextView topicsText;
         final TextView countdownText;
         final TextView nextStudyText;
-        final ImageButton deleteButton;
+        final View deleteButton; // View: we only need setOnClickListener, so any kind of button works
         final ColorStateList normalCountdownColors; // the color from the XML, kept to undo the red
 
         ExamViewHolder(@NonNull View itemView) {

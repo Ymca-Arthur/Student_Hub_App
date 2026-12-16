@@ -1,38 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One row of the per-subject list: name and time on one line, a bar under them. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One row of the per-subject list: a flat outlined card (Hub.Card from the theme) with the
+     subject and its time on one line and a thin bar under them.
+     LinearProgressIndicator is Material's progress bar; it is a kind of ProgressBar, so the
+     Java code that finds it as a ProgressBar still works. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingHorizontal="16dp"
-    android:paddingVertical="10dp">
+    android:layout_marginTop="@dimen/space_xs"
+    android:layout_marginBottom="@dimen/space_xs">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:padding="@dimen/space_l">
 
-        <TextView
-            android:id="@+id/timerStatSubjectText"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/timerStatTimeText"
-            android:layout_width="wrap_content"
+            <TextView
+                android:id="@+id/timerStatSubjectText"
+                style="@style/Hub.RowTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/timerStatTimeText"
+                style="@style/Hub.RowDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum" />
+
+        </LinearLayout>
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/timerStatBar"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="14sp" />
+            android:layout_marginTop="@dimen/space_m"
+            android:indeterminate="false"
+            app:indicatorColor="?attr/colorPrimary"
+            app:trackColor="?attr/colorSurfaceVariant"
+            app:trackThickness="6dp" />
 
     </LinearLayout>
 
-    <ProgressBar
-        android:id="@+id/timerStatBar"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp" />
-
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

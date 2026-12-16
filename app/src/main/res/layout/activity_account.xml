@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The account screen: a status line, two fields and the account buttons.
+     One filled button for the main action, outlined and text buttons for the rest. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -8,81 +11,89 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xl">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="16dp"
-            android:text="@string/account_title"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+            style="@style/Hub.PageTitle"
+            android:text="@string/account_title" />
 
         <!-- "You are using a guest account..." or "Signed in as ...". Set from Java. -->
         <TextView
             android:id="@+id/accountStatusText"
+            style="@style/Hub.PageSubtitle"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:textSize="16sp" />
+            android:layout_marginBottom="@dimen/space_xl" />
 
-        <EditText
-            android:id="@+id/accountEmailInput"
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:autofillHints="emailAddress"
-            android:hint="@string/account_email_hint"
-            android:inputType="textEmailAddress"
-            android:minHeight="48dp" />
+            android:hint="@string/account_email_hint">
 
-        <EditText
-            android:id="@+id/accountPasswordInput"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/accountEmailInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="emailAddress"
+                android:inputType="textEmailAddress" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- endIconMode="password_toggle": the eye icon that shows or hides the password. -->
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:autofillHints="password"
+            android:layout_marginTop="@dimen/space_m"
             android:hint="@string/account_password_hint"
-            android:inputType="textPassword"
-            android:minHeight="48dp" />
+            app:endIconMode="password_toggle">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/accountPasswordInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="password"
+                android:inputType="textPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Firebase's error messages are shown here (hidden when there is no error). -->
         <TextView
             android:id="@+id/accountErrorText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_s"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="?attr/colorError"
             android:visibility="gone" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/accountCreateButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_xl"
             android:text="@string/account_create" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/accountSignInButton"
-            style="?attr/materialButtonOutlinedStyle"
+            style="@style/Hub.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_s"
             android:text="@string/account_sign_in" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/accountForgotButton"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Hub.Button.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_xs"
             android:text="@string/account_forgot" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/accountSignOutButton"
-            style="?attr/materialButtonOutlinedStyle"
+            style="@style/Hub.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="@dimen/space_xl"
             android:text="@string/account_sign_out" />
 
     </LinearLayout>

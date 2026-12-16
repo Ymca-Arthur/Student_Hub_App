@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A form: fields stacked with the same space between them, Save at the bottom.
+     Each text field is a TextInputLayout (the outlined box with the floating label, Hub.TextInput
+     from the theme) around a TextInputEditText (the part you type in, which is an EditText).
+     The id is on the inner part, so the Java code finds the EditText as before. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -8,44 +12,48 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xl">
 
         <!-- Says "New project" or, in edit mode, "Edit project" (set from Java). -->
         <TextView
             android:id="@+id/addProjectHeading"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="24dp"
-            android:text="@string/new_project"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+            style="@style/Hub.PageTitle"
+            android:layout_marginBottom="@dimen/space_xl"
+            android:text="@string/new_project" />
 
-        <EditText
-            android:id="@+id/titleInput"
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:autofillHints=""
-            android:hint="@string/title_hint"
-            android:inputType="textCapSentences"
-            android:minHeight="48dp" />
+            android:hint="@string/title_hint">
 
-        <Button
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/titleInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints=""
+                android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Opens the date picker. Outlined, because it is a secondary action. -->
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/dateButton"
+            style="@style/Hub.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_m"
             android:text="@string/pick_date" />
 
         <!-- School / Academic course / External class, shared with the other forms.
              The ids inside (frameworkGroup, schoolRadio...) are the same as before. -->
         <include layout="@layout/include_framework_group" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/saveButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="@dimen/space_xl"
             android:text="@string/save" />
 
     </LinearLayout>

@@ -7,6 +7,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.CompoundButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,7 +17,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -73,7 +73,9 @@ public class ExamsActivity extends AppCompatActivity implements ExamAdapter.List
         if (savedInstanceState != null) {
             showPast = savedInstanceState.getBoolean(KEY_SHOW_PAST);
         }
-        SwitchCompat showPastSwitch = findViewById(R.id.examShowPastSwitch);
+        // CompoundButton is the parent class of every on/off view (Switch, SwitchCompat, MaterialSwitch,
+        // CheckBox), so this line keeps working whichever one the layout uses.
+        CompoundButton showPastSwitch = findViewById(R.id.examShowPastSwitch);
         showPastSwitch.setChecked(showPast);
         showPastSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             showPast = isChecked;
@@ -115,6 +117,10 @@ public class ExamsActivity extends AppCompatActivity implements ExamAdapter.List
      */
     private void startListening() {
         stopListening(); // remove the old listener first, or both would update the list
+        if (!FirestorePaths.isSignedIn()) {
+            finish(); // every screen needs a signed-in user; MainActivity signs in first
+            return;
+        }
 
         String today = DateUtils.today();
         Query query;

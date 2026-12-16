@@ -173,6 +173,11 @@ public class AddLessonActivity extends AppCompatActivity {
     }
 
     private void save() {
+        if (!FirestorePaths.isSignedIn()) {
+            // Saving needs the user's id (FirestorePaths). Rare: only if sign-in was lost.
+            Toast.makeText(this, R.string.not_signed_in, Toast.LENGTH_LONG).show();
+            return;
+        }
         String subject = subjectInput.getText().toString().trim();
         if (subject.isEmpty()) {
             subjectInput.setError(getString(R.string.subject_missing));

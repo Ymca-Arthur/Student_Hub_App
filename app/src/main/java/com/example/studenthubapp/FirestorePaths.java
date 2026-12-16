@@ -1,6 +1,7 @@
 package com.example.studenthubapp;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -36,8 +37,21 @@ public class FirestorePaths {
         return userCollection("studySessions");
     }
 
+    /**
+     * True when someone is signed in. Screens check this in onStart (and forms before saving),
+     * because the paths below need the user's id.
+     */
+    public static boolean isSignedIn() {
+        return FirebaseAuth.getInstance().getCurrentUser() != null;
+    }
+
     private static CollectionReference userCollection(String name) {
-        String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) {
+            // A clear message in Logcat instead of a bare NullPointerException.
+            throw new IllegalStateException("Not signed in: check FirestorePaths.isSignedIn() first");
+        }
+        String userId = user.getUid();
         return FirebaseFirestore.getInstance()
                 .collection("users")
                 .document(userId)

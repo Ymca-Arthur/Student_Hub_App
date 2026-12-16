@@ -66,7 +66,7 @@ public class QuickAddActivity extends AppCompatActivity {
         if (savedInstanceState != null && savedInstanceState.getBoolean(KEY_HAS_RESULT)) {
             result = new QuickAddParser.Result();
             result.type = savedInstanceState.getString(KEY_TYPE);
-            result.subject = savedInstanceState.getString(KEY_SUBJECT);
+            result.subject = savedInstanceState.getString(KEY_SUBJECT, ""); // "" = no subject
             result.title = savedInstanceState.getString(KEY_TITLE);
             result.date = savedInstanceState.getString(KEY_DATE);
             result.score = savedInstanceState.getDouble(KEY_SCORE);
@@ -166,6 +166,11 @@ public class QuickAddActivity extends AppCompatActivity {
 
     private void save() {
         if (result == null) {
+            return;
+        }
+        if (!FirestorePaths.isSignedIn()) {
+            // Saving needs the user's id (FirestorePaths). Rare: only if sign-in was lost.
+            Toast.makeText(this, R.string.not_signed_in, Toast.LENGTH_LONG).show();
             return;
         }
         // The student changed the text after reading it: read again, so we never save old text.

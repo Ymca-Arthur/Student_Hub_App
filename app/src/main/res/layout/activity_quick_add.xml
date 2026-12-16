@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Quick add: one line of text, a "Read it" button, then a preview card of what will be saved. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
@@ -9,49 +10,52 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xl">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="8dp"
-            android:text="@string/quickadd_title"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+            style="@style/Hub.PageTitle"
+            android:text="@string/quickadd_title" />
 
         <TextView
+            style="@style/Hub.PageSubtitle"
+            android:layout_width="match_parent"
+            android:text="@string/quickadd_help" />
+
+        <!-- hintEnabled="false": the example sentence stays a plain hint inside the box and
+             disappears when typing, instead of floating up as a label. -->
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:text="@string/quickadd_help"
-            android:textSize="14sp" />
+            app:hintEnabled="false">
 
-        <EditText
-            android:id="@+id/quickAddInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:autofillHints=""
-            android:hint="@string/quickadd_hint"
-            android:imeOptions="actionDone"
-            android:inputType="textCapSentences"
-            android:minHeight="48dp" />
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/quickAddInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints=""
+                android:hint="@string/quickadd_hint"
+                android:imeOptions="actionDone"
+                android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/quickAddReadButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_m"
             android:text="@string/quickadd_read" />
 
-        <!-- The preview card: hidden until the text was read. Shows what will be saved. -->
+        <!-- The preview card: hidden until the text was read. Shows what will be saved.
+             Its look (flat, outlined) comes from Hub.Card in the theme. -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/quickAddPreviewCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="@dimen/space_xl"
             android:visibility="gone"
-            app:contentPadding="16dp">
+            app:contentPadding="@dimen/space_l">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -60,24 +64,23 @@
 
                 <TextView
                     android:id="@+id/quickAddPreviewText"
+                    style="@style/Hub.RowTitle"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:layout_height="wrap_content" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/quickAddDateButton"
-                    style="?attr/materialButtonOutlinedStyle"
+                    style="@style/Hub.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="@dimen/space_l"
                     android:text="@string/quickadd_set_date" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/quickAddSaveButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="@dimen/space_s"
                     android:text="@string/save" />
 
             </LinearLayout>

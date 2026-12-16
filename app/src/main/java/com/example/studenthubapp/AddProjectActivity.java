@@ -111,6 +111,11 @@ public class AddProjectActivity extends AppCompatActivity {
     }
 
     private void save() {
+        if (!FirestorePaths.isSignedIn()) {
+            // Saving needs the user's id (FirestorePaths). Rare: only if sign-in was lost.
+            Toast.makeText(this, R.string.not_signed_in, Toast.LENGTH_LONG).show();
+            return;
+        }
         String title = titleInput.getText().toString().trim();
         if (title.isEmpty()) {
             titleInput.setError(getString(R.string.title_missing));

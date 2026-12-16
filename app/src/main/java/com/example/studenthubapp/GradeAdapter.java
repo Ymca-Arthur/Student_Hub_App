@@ -5,7 +5,6 @@ import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -86,7 +85,7 @@ public class GradeAdapter extends RecyclerView.Adapter<GradeAdapter.GradeViewHol
         final TextView subjectText;
         final TextView detailsText;
         final TextView scoreText;
-        final ImageButton deleteButton;
+        final View deleteButton; // View: we only need setOnClickListener, so any kind of button works
         // The theme's normal text color, remembered once so we can go back to it.
         final ColorStateList defaultScoreColors;
 

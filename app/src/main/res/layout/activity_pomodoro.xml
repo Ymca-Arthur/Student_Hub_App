@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The 25-5 timer. A ScrollView, so everything still fits when the phone is turned sideways. -->
+<!-- The Pomodoro timer. A ScrollView, so everything still fits when the phone is turned sideways. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
@@ -9,69 +9,62 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xl">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:text="@string/timer_title"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+            style="@style/Hub.PageTitle"
+            android:layout_marginBottom="@dimen/space_l"
+            android:text="@string/timer_title" />
 
-        <AutoCompleteTextView
-            android:id="@+id/timerSubjectInput"
+        <!-- The subject this block counts for. Suggestions while typing, any text allowed. -->
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:completionThreshold="1"
-            android:hint="@string/subject_hint"
-            android:inputType="textCapSentences"
-            android:minHeight="48dp" />
+            android:hint="@string/subject_hint">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/timerSubjectInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:completionThreshold="1"
+                android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- 25-5 or 50-10. Can only be changed while the timer is not running. -->
         <RadioGroup
             android:id="@+id/timerModeGroup"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_s"
             android:orientation="horizontal">
 
             <RadioButton
                 android:id="@+id/timerMode25Radio"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="24dp"
+                android:layout_marginEnd="@dimen/space_xl"
                 android:checked="true"
+                android:minHeight="48dp"
                 android:text="@string/timer_mode_25_5" />
 
             <RadioButton
                 android:id="@+id/timerMode50Radio"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="@string/timer_mode_50_10" />
         </RadioGroup>
 
-        <TextView
-            android:id="@+id/timerPhaseText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/timerBlockText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="14sp" />
-
-        <!-- The ring and the big mm:ss text sit on top of each other in a FrameLayout. -->
+        <!-- The ring and the text inside it sit on top of each other in a FrameLayout.
+             The ring's colors come from the theme: a light grey track and the accent for the time left. -->
         <FrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp">
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_xl">
 
             <com.google.android.material.progressindicator.CircularProgressIndicator
                 android:id="@+id/timerProgress"
@@ -79,46 +72,73 @@
                 android:layout_height="wrap_content"
                 android:contentDescription="@string/timer_progress_description"
                 android:indeterminate="false"
+                app:indicatorColor="?attr/colorPrimary"
                 app:indicatorSize="240dp"
-                app:trackThickness="12dp" />
+                app:trackColor="?attr/colorSurfaceVariant"
+                app:trackThickness="8dp" />
 
-            <TextView
-                android:id="@+id/timerTimeText"
+            <!-- Inside the ring: "Focus", the big mm:ss, and "Block 2 of 4". -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textSize="56sp"
-                android:textStyle="bold" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/timerPhaseText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorPrimary" />
+
+                <!-- tnum = every digit has the same width, so the time does not jiggle as it counts down. -->
+                <TextView
+                    android:id="@+id/timerTimeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:textAppearance="?attr/textAppearanceDisplayLarge"
+                    android:textColor="?attr/colorOnSurface" />
+
+                <TextView
+                    android:id="@+id/timerBlockText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
         </FrameLayout>
 
+        <!-- The main action: Start / Pause (the text is switched from Java). -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/timerStartPauseButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:text="@string/timer_start" />
+
+        <!-- The two quieter actions, side by side, each taking half of the width. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="@dimen/space_s"
             android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/timerStartPauseButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/timer_start" />
-
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/timerResetButton"
-                style="?attr/materialButtonOutlinedStyle"
+                style="@style/Hub.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginEnd="@dimen/space_s"
                 android:layout_weight="1"
                 android:text="@string/timer_reset" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/timerSkipButton"
-                style="?attr/materialButtonOutlinedStyle"
+                style="@style/Hub.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:text="@string/timer_skip" />
         </LinearLayout>
@@ -127,16 +147,20 @@
             android:id="@+id/timerTodayText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:textSize="16sp" />
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_xl"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/timerStatsButton"
-            style="?attr/materialButtonOutlinedStyle"
-            android:layout_width="match_parent"
+            style="@style/Hub.Button.Text"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/timer_open_stats" />
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_xs"
+            android:text="@string/timer_open_stats"
+            app:icon="@drawable/ic_stats" />
 
     </LinearLayout>
 

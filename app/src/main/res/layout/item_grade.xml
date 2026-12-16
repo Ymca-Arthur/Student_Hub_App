@@ -1,52 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One row in the grades list. The whole row is clickable (opens the grade for editing). -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One row in the grades list: a flat outlined card (Hub.Card from the theme).
+     The whole card is clickable (opens the grade for editing). -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:paddingStart="16dp"
-    android:paddingTop="12dp"
-    android:paddingEnd="8dp"
-    android:paddingBottom="12dp">
+    android:layout_marginTop="@dimen/space_xs"
+    android:layout_marginBottom="@dimen/space_xs"
+    android:clickable="true"
+    android:focusable="true">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_l"
+        android:paddingTop="@dimen/space_m"
+        android:paddingEnd="@dimen/space_xs"
+        android:paddingBottom="@dimen/space_m">
 
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/gradeSubjectText"
+                style="@style/Hub.RowTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/gradeDetailsText"
+                style="@style/Hub.RowDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs" />
+
+        </LinearLayout>
+
+        <!-- The score. tnum = "tabular numbers": every digit has the same width,
+             so the scores line up under each other. Java colors low and high scores. -->
         <TextView
-            android:id="@+id/gradeSubjectText"
+            android:id="@+id/gradeScoreText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:layout_marginStart="@dimen/space_m"
+            android:layout_marginEnd="@dimen/space_xs"
+            android:fontFeatureSettings="tnum"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+            android:textColor="?attr/colorOnSurface" />
 
-        <TextView
-            android:id="@+id/gradeDetailsText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="13sp" />
+        <ImageButton
+            android:id="@+id/gradeDeleteButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/delete"
+            android:src="@drawable/ic_delete"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/gradeScoreText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="4dp"
-        android:textSize="28sp"
-        android:textStyle="bold" />
-
-    <ImageButton
-        android:id="@+id/gradeDeleteButton"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/delete"
-        android:src="@android:drawable/ic_menu_delete" />
-
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

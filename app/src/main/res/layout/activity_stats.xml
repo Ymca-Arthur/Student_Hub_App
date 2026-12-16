@@ -11,265 +11,306 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xl">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="16dp"
-            android:text="@string/timer_stats_title"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+            style="@style/Hub.PageTitle"
+            android:layout_marginBottom="@dimen/space_l"
+            android:text="@string/timer_stats_title" />
 
-        <TextView
-            android:id="@+id/timerStatsWeekText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+        <!-- The summary on top, in the filled accent card (Hub.Card.Highlight):
+             this week's total, the streak and the number of focus blocks. -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Hub.Card.Highlight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
-        <TextView
-            android:id="@+id/timerStatsStreakText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textSize="16sp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_l">
 
-        <TextView
-            android:id="@+id/timerStatsSessionsText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textSize="16sp" />
+                <TextView
+                    android:id="@+id/timerStatsWeekText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                    android:textColor="?attr/colorOnPrimaryContainer" />
+
+                <TextView
+                    android:id="@+id/timerStatsStreakText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnPrimaryContainer" />
+
+                <TextView
+                    android:id="@+id/timerStatsSessionsText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnPrimaryContainer" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:id="@+id/timerStatsEmptyText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
+            style="@style/Hub.EmptyText"
+            android:layout_marginTop="@dimen/space_xl"
             android:gravity="center"
             android:text="@string/timer_stats_empty"
-            android:textSize="16sp"
             android:visibility="gone" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/timer_stats_last_7_days"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            style="@style/Hub.SectionLabel"
+            android:text="@string/timer_stats_last_7_days" />
 
-        <!-- The bar chart: 7 columns side by side, oldest day first, today last.
+        <!-- The bar chart, in an outlined card: 7 columns side by side, oldest day first, today last.
              In each column: the minutes, the bar (its height is set in StatsActivity), the day letter.
              gravity="bottom" makes the bars grow up from the bottom, like a real chart. -->
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="170dp"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content">
 
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="bottom|center_horizontal"
-                android:orientation="vertical">
+                android:layout_width="match_parent"
+                android:layout_height="170dp"
+                android:layout_marginTop="@dimen/space_l"
+                android:layout_marginBottom="@dimen/space_m"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_s"
+                android:paddingEnd="@dimen/space_s">
 
-                <TextView
-                    android:id="@+id/timerBarValue0"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="11sp" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="bottom|center_horizontal"
+                    android:orientation="vertical">
 
-                <View
-                    android:id="@+id/timerBar0"
-                    android:layout_width="20dp"
-                    android:layout_height="0dp"
-                    android:background="?attr/colorPrimary" />
+                    <TextView
+                        android:id="@+id/timerBarValue0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:textAppearance="?attr/textAppearanceLabelSmall"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
 
-                <TextView
-                    android:id="@+id/timerBarDay0"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="14sp" />
+                    <View
+                        android:id="@+id/timerBar0"
+                        android:layout_width="@dimen/space_l"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:background="?attr/colorPrimary" />
+
+                    <TextView
+                        android:id="@+id/timerBarDay0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="bottom|center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/timerBarValue1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:textAppearance="?attr/textAppearanceLabelSmall"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <View
+                        android:id="@+id/timerBar1"
+                        android:layout_width="@dimen/space_l"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:background="?attr/colorPrimary" />
+
+                    <TextView
+                        android:id="@+id/timerBarDay1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="bottom|center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/timerBarValue2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:textAppearance="?attr/textAppearanceLabelSmall"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <View
+                        android:id="@+id/timerBar2"
+                        android:layout_width="@dimen/space_l"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:background="?attr/colorPrimary" />
+
+                    <TextView
+                        android:id="@+id/timerBarDay2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="bottom|center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/timerBarValue3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:textAppearance="?attr/textAppearanceLabelSmall"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <View
+                        android:id="@+id/timerBar3"
+                        android:layout_width="@dimen/space_l"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:background="?attr/colorPrimary" />
+
+                    <TextView
+                        android:id="@+id/timerBarDay3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="bottom|center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/timerBarValue4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:textAppearance="?attr/textAppearanceLabelSmall"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <View
+                        android:id="@+id/timerBar4"
+                        android:layout_width="@dimen/space_l"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:background="?attr/colorPrimary" />
+
+                    <TextView
+                        android:id="@+id/timerBarDay4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="bottom|center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/timerBarValue5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:textAppearance="?attr/textAppearanceLabelSmall"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <View
+                        android:id="@+id/timerBar5"
+                        android:layout_width="@dimen/space_l"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:background="?attr/colorPrimary" />
+
+                    <TextView
+                        android:id="@+id/timerBarDay5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="bottom|center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/timerBarValue6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:textAppearance="?attr/textAppearanceLabelSmall"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <View
+                        android:id="@+id/timerBar6"
+                        android:layout_width="@dimen/space_l"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:background="?attr/colorPrimary" />
+
+                    <TextView
+                        android:id="@+id/timerBarDay6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+
             </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="bottom|center_horizontal"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/timerBarValue1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="11sp" />
-
-                <View
-                    android:id="@+id/timerBar1"
-                    android:layout_width="20dp"
-                    android:layout_height="0dp"
-                    android:background="?attr/colorPrimary" />
-
-                <TextView
-                    android:id="@+id/timerBarDay1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="bottom|center_horizontal"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/timerBarValue2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="11sp" />
-
-                <View
-                    android:id="@+id/timerBar2"
-                    android:layout_width="20dp"
-                    android:layout_height="0dp"
-                    android:background="?attr/colorPrimary" />
-
-                <TextView
-                    android:id="@+id/timerBarDay2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="bottom|center_horizontal"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/timerBarValue3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="11sp" />
-
-                <View
-                    android:id="@+id/timerBar3"
-                    android:layout_width="20dp"
-                    android:layout_height="0dp"
-                    android:background="?attr/colorPrimary" />
-
-                <TextView
-                    android:id="@+id/timerBarDay3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="bottom|center_horizontal"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/timerBarValue4"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="11sp" />
-
-                <View
-                    android:id="@+id/timerBar4"
-                    android:layout_width="20dp"
-                    android:layout_height="0dp"
-                    android:background="?attr/colorPrimary" />
-
-                <TextView
-                    android:id="@+id/timerBarDay4"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="bottom|center_horizontal"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/timerBarValue5"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="11sp" />
-
-                <View
-                    android:id="@+id/timerBar5"
-                    android:layout_width="20dp"
-                    android:layout_height="0dp"
-                    android:background="?attr/colorPrimary" />
-
-                <TextView
-                    android:id="@+id/timerBarDay5"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="bottom|center_horizontal"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/timerBarValue6"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="11sp" />
-
-                <View
-                    android:id="@+id/timerBar6"
-                    android:layout_width="20dp"
-                    android:layout_height="0dp"
-                    android:background="?attr/colorPrimary" />
-
-                <TextView
-                    android:id="@+id/timerBarDay6"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-        </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/timer_stats_per_subject"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            style="@style/Hub.SectionLabel"
+            android:text="@string/timer_stats_per_subject" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/timerStatsRecyclerView"

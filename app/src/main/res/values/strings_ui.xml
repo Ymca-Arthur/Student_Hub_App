@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small labels added by the UI restyle (prefix ui_). -->
+<resources>
+    <string name="ui_framework_label">Framework</string>
+</resources>

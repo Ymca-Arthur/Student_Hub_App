@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A form: fields stacked with the same space between them, Save at the bottom.
+     Each text field is a TextInputLayout (the outlined box with the floating label) around the
+     part you type in. The id is on the inner part, so the Java code finds it as before. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -8,69 +12,76 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xl">
 
         <TextView
             android:id="@+id/gradeFormTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="24dp"
-            android:text="@string/grade_new_title"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+            style="@style/Hub.PageTitle"
+            android:layout_marginBottom="@dimen/space_xl"
+            android:text="@string/grade_new_title" />
 
-        <!-- Offers common subjects while typing, but any text is allowed. -->
-        <AutoCompleteTextView
-            android:id="@+id/gradeSubjectInput"
+        <!-- Offers common subjects while typing, but any text is allowed (inputType stays). -->
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:completionThreshold="1"
-            android:hint="@string/subject_hint"
-            android:inputType="textCapSentences"
-            android:minHeight="48dp" />
+            android:hint="@string/subject_hint">
 
-        <EditText
-            android:id="@+id/gradeScoreInput"
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/gradeSubjectInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:completionThreshold="1"
+                android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:autofillHints=""
-            android:hint="@string/grade_score_hint"
-            android:inputType="numberDecimal"
-            android:minHeight="48dp" />
+            android:layout_marginTop="@dimen/space_m"
+            android:hint="@string/grade_score_hint">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/grade_weight_explain"
-            android:textSize="13sp" />
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/gradeScoreInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints=""
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <EditText
-            android:id="@+id/gradeWeightInput"
+        <!-- helperText: the small grey line under the box that explains what "weight" means. -->
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:autofillHints=""
+            android:layout_marginTop="@dimen/space_m"
             android:hint="@string/grade_weight_hint"
-            android:inputType="numberDecimal"
-            android:minHeight="48dp"
-            android:text="@string/grade_weight_default" />
+            app:helperText="@string/grade_weight_explain">
 
-        <Button
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/gradeWeightInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints=""
+                android:inputType="numberDecimal"
+                android:text="@string/grade_weight_default" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/gradeDateButton"
+            style="@style/Hub.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_m"
             android:text="@string/grade_pick_date" />
 
         <include layout="@layout/include_framework_group" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/gradeSaveButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="@dimen/space_xl"
             android:text="@string/save" />
 
     </LinearLayout>

@@ -4,8 +4,6 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -109,12 +107,12 @@ public class ScheduleAdapter extends RecyclerView.Adapter<ScheduleAdapter.Lesson
     }
 
     static class LessonViewHolder extends RecyclerView.ViewHolder {
-        final LinearLayout rowLayout;
+        final View rowLayout; // only its background changes, and every View has a background
         final TextView timeText;
         final TextView nowLabel;
         final TextView subjectText;
         final TextView detailsText;
-        final ImageButton deleteButton;
+        final View deleteButton; // View: we only need setOnClickListener, so any kind of button works
 
         LessonViewHolder(@NonNull View itemView) {
             super(itemView);

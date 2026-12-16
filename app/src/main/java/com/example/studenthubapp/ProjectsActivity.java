@@ -91,6 +91,10 @@ public class ProjectsActivity extends AppCompatActivity implements ProjectAdapte
     @Override
     protected void onStart() {
         super.onStart();
+        if (!FirestorePaths.isSignedIn()) {
+            finish(); // every screen needs a signed-in user; MainActivity signs in first
+            return;
+        }
         registration = FirestorePaths.projects()
                 .orderBy("dueDate")
                 .addSnapshotListener((snapshot, error) -> {
@@ -120,7 +124,10 @@ public class ProjectsActivity extends AppCompatActivity implements ProjectAdapte
     @Override
     protected void onStop() {
         super.onStop();
-        registration.remove();
+        if (registration != null) { // null if onStart returned early
+            registration.remove();
+            registration = null;
+        }
     }
 
     /** Applies the filter to allProjects, shows the result and updates the summary line. */

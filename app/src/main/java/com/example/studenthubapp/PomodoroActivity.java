@@ -174,7 +174,10 @@ public class PomodoroActivity extends AppCompatActivity {
         }
         updateUi();
 
-        askForNotificationPermission();
+        // Only the first time the screen opens, not after every rotation.
+        if (savedInstanceState == null) {
+            askForNotificationPermission();
+        }
     }
 
     // Show today's study minutes, live. Listening only while the screen is visible.

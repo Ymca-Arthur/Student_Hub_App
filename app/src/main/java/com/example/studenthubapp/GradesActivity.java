@@ -76,6 +76,10 @@ public class GradesActivity extends AppCompatActivity implements GradeAdapter.Li
     @Override
     protected void onStart() {
         super.onStart();
+        if (!FirestorePaths.isSignedIn()) {
+            finish(); // every screen needs a signed-in user; MainActivity signs in first
+            return;
+        }
         registration = FirestorePaths.grades()
                 .orderBy("date", Query.Direction.DESCENDING) // newest grade first
                 .addSnapshotListener((snapshot, error) -> {
@@ -106,6 +110,7 @@ public class GradesActivity extends AppCompatActivity implements GradeAdapter.Li
         super.onStop();
         if (registration != null) {
             registration.remove();
+            registration = null;
         }
     }
 
