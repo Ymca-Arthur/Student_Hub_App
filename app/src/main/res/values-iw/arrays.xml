@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="common_subjects">
+        <item>מתמטיקה</item>
+        <item>אנגלית</item>
+        <item>לשון</item>
+        <item>היסטוריה</item>
+        <item>אזרחות</item>
+        <item>תנ״ך</item>
+        <item>ספרות</item>
+        <item>מדעי המחשב</item>
+        <item>פיזיקה</item>
+        <item>כימיה</item>
+        <item>ביולוגיה</item>
+        <item>ערבית</item>
+        <item>גאוגרפיה</item>
+        <item>סייבר</item>
+    </string-array>
+</resources>

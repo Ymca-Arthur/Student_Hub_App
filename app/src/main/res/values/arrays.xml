@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Suggestions for the subject field (Subjects.java). The student can type anything else. -->
+    <string-array name="common_subjects">
+        <item>Math</item>
+        <item>English</item>
+        <item>Hebrew</item>
+        <item>History</item>
+        <item>Civics</item>
+        <item>Bible</item>
+        <item>Literature</item>
+        <item>Computer Science</item>
+        <item>Physics</item>
+        <item>Chemistry</item>
+        <item>Biology</item>
+        <item>Arabic</item>
+        <item>Geography</item>
+        <item>Cyber</item>
+    </string-array>
+</resources>

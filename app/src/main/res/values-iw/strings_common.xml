@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_reminders">תזכורות</string>
+    <string name="channel_timer">טיימר 25-5</string>
+    <string name="subject_hint">מקצוע</string>
+    <string name="subject_missing">כתבו מקצוע</string>
+    <string name="edit">עריכה</string>
+    <string name="today">היום</string>
+    <string name="tomorrow">מחר</string>
+    <string name="yesterday">אתמול</string>
+    <string name="in_days">בעוד %1$d ימים</string>
+    <string name="days_ago">לפני %1$d ימים</string>
+    <string name="save_failed">השמירה נכשלה. בדקו את החיבור לאינטרנט.</string>
+</resources>

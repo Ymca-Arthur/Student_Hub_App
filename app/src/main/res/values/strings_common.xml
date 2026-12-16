@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings shared by several screens. Each feature keeps its own strings_<feature>.xml;
+     Android merges every file in res/values into one list. -->
+<resources>
+    <string name="channel_reminders">Reminders</string>
+    <string name="channel_timer">25-5 timer</string>
+    <string name="subject_hint">Subject</string>
+    <string name="subject_missing">Write a subject</string>
+    <string name="edit">Edit</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="in_days">In %1$d days</string>
+    <string name="days_ago">%1$d days ago</string>
+    <string name="save_failed">Could not save. Check your internet.</string>
+</resources>

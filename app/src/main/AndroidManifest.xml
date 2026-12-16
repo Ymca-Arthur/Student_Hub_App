@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Android 13+ asks the user before an app may show notifications (exam reminders, timer). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The 25-5 timer buzzes when a block ends. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -20,11 +25,37 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Projects -->
+        <activity android:name=".ProjectsActivity" android:exported="false" />
+        <activity android:name=".AddProjectActivity" android:exported="false" />
+
+        <!-- Upcoming exams -->
+        <activity android:name=".ExamsActivity" android:exported="false" />
+        <activity android:name=".AddExamActivity" android:exported="false" />
+
+        <!-- Grades -->
+        <activity android:name=".GradesActivity" android:exported="false" />
+        <activity android:name=".AddGradeActivity" android:exported="false" />
+
+        <!-- Weekly schedule -->
+        <activity android:name=".ScheduleActivity" android:exported="false" />
+        <activity android:name=".AddLessonActivity" android:exported="false" />
+
+        <!-- 25-5 timer. singleTop: tapping the notification returns to the running timer. -->
         <activity
-            android:name=".ProjectsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AddProjectActivity"
+            android:name=".PomodoroActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+        <activity android:name=".StatsActivity" android:exported="false" />
+
+        <!-- Account and quick add -->
+        <activity android:name=".AccountActivity" android:exported="false" />
+        <activity android:name=".QuickAddActivity" android:exported="false" />
+
+        <!-- Runs when an exam reminder alarm goes off, even if the app is closed. -->
+        <receiver
+            android:name=".ReminderReceiver"
             android:exported="false" />
     </application>
 

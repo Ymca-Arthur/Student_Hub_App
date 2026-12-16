@@ -1,0 +1,25 @@
+<resources>
+    <string name="projects">פרויקטים</string>
+    <string name="weekly_schedule">מערכת שעות</string>
+    <string name="upcoming_exams">מבחנים קרובים</string>
+    <string name="grades">ציונים</string>
+    <string name="pomodoro">25-5</string>
+    <string name="coming_soon">בקרוב</string>
+    <string name="add_project">הוספת פרויקט</string>
+    <string name="new_project">פרויקט חדש</string>
+    <string name="title_hint">כותרת</string>
+    <string name="pick_date">בחירת תאריך הגשה</string>
+    <string name="save">שמירה</string>
+    <string name="delete">מחיקה</string>
+    <string name="cancel">ביטול</string>
+    <string name="delete_question">למחוק את \"%1$s\"?</string>
+    <string name="project_details">הגשה %1$s · %2$s</string>
+    <string name="framework_school">בית ספר</string>
+    <string name="framework_course">קורס אקדמי</string>
+    <string name="framework_external">חוג חיצוני</string>
+    <string name="title_missing">כתבו כותרת</string>
+    <string name="date_missing">בחרו תאריך הגשה</string>
+    <string name="load_failed">לא הצלחנו לטעון את הפרויקטים</string>
+    <string name="no_projects">עוד אין פרויקטים</string>
+    <string name="not_signed_in">עדיין מתחברים. בדקו את האינטרנט ונסו שוב.</string>
+</resources>
