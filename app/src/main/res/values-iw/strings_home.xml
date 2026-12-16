@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_good_morning">בוקר טוב</string>
+    <string name="home_good_afternoon">צהריים טובים</string>
+    <string name="home_good_evening">ערב טוב</string>
+    <string name="home_account">חשבון</string>
+    <string name="home_quick_add_hint">הוספה בשורה אחת, למשל מבחן במתמטיקה ב-12/1</string>
+    <string name="home_section_today">היום</string>
+    <string name="home_section_all">הכול</string>
+    <string name="home_next_exam">המבחן הבא</string>
+    <string name="home_no_exams">אין מבחנים קרובים</string>
+    <string name="home_exam_detail">%1$s · %2$s</string>
+    <string name="home_study_day_today">יום למידה היום</string>
+    <string name="home_classes">שיעורים</string>
+    <string name="home_no_lessons">אין שיעורים היום</string>
+    <string name="home_lesson_now">עכשיו: %1$s עד %2$s</string>
+    <string name="home_lesson_next">הבא: %1$s ב-%2$s</string>
+    <string name="home_lessons_done">השיעורים של היום נגמרו</string>
+    <string name="home_lesson_room">חדר %1$s</string>
+    <plurals name="home_lesson_count">
+        <item quantity="one">שיעור אחד היום</item>
+        <item quantity="two">%d שיעורים היום</item>
+        <item quantity="many">%d שיעורים היום</item>
+        <item quantity="other">%d שיעורים היום</item>
+    </plurals>
+    <string name="home_dash">–</string>
+    <string name="home_open_projects">פרויקטים פתוחים</string>
+    <string name="home_overdue">%1$d באיחור</string>
+    <string name="home_average">ממוצע</string>
+    <string name="home_studied_today">למדתי היום</string>
+    <string name="home_minutes">%1$d דק׳</string>
+    <string name="home_statistics">סטטיסטיקה</string>
+</resources>

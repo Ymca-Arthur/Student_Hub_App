@@ -208,6 +208,48 @@ Still to check:
 - Rules published and tested on 15 Dec: a user can read and write their own data (allowed). Another
   user, or someone not signed in, gets error 403 (refused).
 
+## Expanded branch: new concepts (2026-12-16)
+
+This branch (`claude/student-hub-expanded-r7vhs2`) is a bigger version of the app, built separately from
+`master`. Each idea below is used somewhere in it; the file name says where to look.
+
+- **One file per feature for strings** (`strings_exams.xml`, `strings_grades.xml`...). Android merges every
+  file in `res/values` into one list, so the names must be unique across all of them.
+- **Hebrew translation** (`res/values-iw/`). Same names, Hebrew text. The phone picks the folder by its
+  language. `start`/`end` instead of `left`/`right` so the layouts flip for right-to-left.
+- **Plurals** (`<plurals>`, `getQuantityString`): "1 class" vs "3 classes". Hebrew has more forms.
+- **Styles and themes** (`styles.xml`, `themes.xml`, `colors.xml`, `dimens.xml`). A style is a named bundle of
+  attributes; the theme sets the default card and button style for the whole app. Dark mode = the same
+  color names in `values-night/colors.xml`.
+- **`<include>`** (`include_framework_group.xml`, `include_home_tile.xml`): one piece of layout reused on
+  several screens.
+- **Edit = the Add screen with extras.** If the Intent has an `"id"`, the form fills itself and saves with
+  `.document(id).set(...)` instead of `.add(...)`.
+- **`.document()` before saving** (`AddExamActivity`): makes the id first, so we can set a reminder for it.
+- **Queries on one field only.** A filter on one field plus a sort on another needs a composite index, so we
+  filter in Firestore and sort in Java (`Collections.sort`).
+- **`@Exclude`** (`Exam.daysLeft()`): a computed method Firestore should not save.
+- **Weighted average** (`GradeCalculator`): sum(score x weight) / sum(weight). "What do I need" is the same
+  formula solved for the next score.
+- **TreeMap / LinkedHashMap**: a Map that keeps keys sorted / in insertion order.
+- **AlarmManager + BroadcastReceiver** (`ReminderScheduler`, `ReminderReceiver`): run code at a time, even
+  when the app is closed. Alarms are lost on restart, so the exams screen sets them again.
+- **Notifications** (`NotificationHelper`): channels (Android 8+), the runtime permission (Android 13+),
+  `PendingIntent` to open a screen on tap.
+- **CountDownTimer** (`PomodoroActivity`): ticks every second. We save the *end time*, not the seconds left,
+  so rotation does not lose time. `FLAG_KEEP_SCREEN_ON` while it runs.
+- **SharedPreferences**: small settings saved on the phone (last subject, 25-5 or 50-10).
+- **Account linking** (`AccountActivity`): `linkWithCredential` turns the guest account into an
+  email/password account with the same `uid`, so all data stays.
+- **AuthStateListener**: tells the screen when the user signs in or out.
+- **Regular expressions** (`QuickAddParser`): reading "מבחן במתמטיקה ב-12/1" into an exam.
+- **Pure Java helpers + JUnit tests** (`app/src/test/`): code with no Android imports can be tested on the
+  computer in a second, without a phone.
+- **Non-transitive R classes**: a library attribute is read through that library's R
+  (`androidx.appcompat.R.attr.colorError`), not our own `R`.
+- **Typing a view by its parent class** (`View`, `CompoundButton`): the layout can change the exact widget
+  without breaking the Java.
+
 ## Open threads / next steps
 
 - **Still needs to happen:** get the finalized diagram into `Student Hub.docx` (the real project book)

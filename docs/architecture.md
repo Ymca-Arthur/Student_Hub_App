@@ -52,6 +52,22 @@ flowchart TD
     Pomodoro -.->|back button| Home
 ```
 
+### Expanded branch screen flow (2026-12-16)
+
+```mermaid
+flowchart TD
+    Home["Home dashboard (MainActivity)"]
+    Home --> Projects["ProjectsActivity"] --> AddProject["AddProjectActivity (add / edit)"]
+    Home --> Schedule["ScheduleActivity (Sun-Fri tabs)"] --> AddLesson["AddLessonActivity"]
+    Home --> Exams["ExamsActivity"] --> AddExam["AddExamActivity (+ study plan, reminders)"]
+    Home --> Grades["GradesActivity (+ What do I need?)"] --> AddGrade["AddGradeActivity"]
+    Home --> Pomodoro["PomodoroActivity"] --> Stats["StatsActivity"]
+    Home --> Stats
+    Home --> QuickAdd["QuickAddActivity"]
+    Home --> Account["AccountActivity"]
+    Receiver["ReminderReceiver (alarm)"] -.->|notification tap| Exams
+```
+
 Solid arrows = user taps a square. Dashed arrows = system back button (default Activity back-stack
 behavior — no extra code needed).
 

@@ -2,6 +2,31 @@
 
 Read this first in a new session. Newest entry on top.
 
+## Expanded branch (2026-12-16)
+
+`claude/student-hub-expanded-r7vhs2` is a separate, much bigger version of the app. `master` is untouched.
+
+| Part | State on this branch |
+|---|---|
+| Home | Dashboard: next exam, today's classes, open projects, average, minutes studied, 6 tiles, quick add |
+| Projects | Edit, filter All/Open/Done, countdown, overdue in red, "3 open · 1 overdue" |
+| Upcoming Exams | List with countdown, past-exams switch, study plan that skips Shabbat, reminders |
+| Grades | Weighted average, average per subject, "What do I need?" calculator |
+| Weekly Schedule | Sunday to Friday tabs, the class happening now is highlighted, add/edit form |
+| Pomodoro | 25-5 or 50-10, long break every 4 blocks, saves study time per subject |
+| Statistics | Week total, streak, 7-day bar chart, time per subject |
+| Account | Turn the guest account into email + password without losing data |
+| Quick add | One line in Hebrew or English becomes an exam, project or grade |
+| Design | One palette, dark mode, outlined cards, new launcher icon |
+| Hebrew | Every screen |
+| Tests | 38 JUnit tests for the pure-Java helpers |
+
+Not built with Gradle yet: the cloud computer that wrote it could not download the Android SDK.
+Run `./gradlew assembleDebug` in Android Studio first.
+
+To use: Firebase console, Authentication, Sign-in method, turn on **Email/Password** (for the Account
+screen). The rules in `firestore.rules` already cover every new collection (`users/{userId}/{document=**}`).
+
 ## Where we are (2026-12-15)
 
 Steps 1 to 4 of `december-plan.md` are done. That is the alpha, due 31 December.

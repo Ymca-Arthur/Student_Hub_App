@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings of the home screen (MainActivity). -->
+<resources>
+    <string name="home_good_morning">Good morning</string>
+    <string name="home_good_afternoon">Good afternoon</string>
+    <string name="home_good_evening">Good evening</string>
+    <string name="home_account">Account</string>
+    <string name="home_quick_add_hint">Add with one line, e.g. math exam on 12/1</string>
+    <string name="home_section_today">Today</string>
+    <string name="home_section_all">Everything</string>
+    <string name="home_next_exam">Next exam</string>
+    <string name="home_no_exams">No exams coming up</string>
+    <string name="home_exam_detail">%1$s · %2$s</string>
+    <string name="home_study_day_today">study day today</string>
+    <string name="home_classes">Classes</string>
+    <string name="home_no_lessons">No classes today</string>
+    <string name="home_lesson_now">Now: %1$s until %2$s</string>
+    <string name="home_lesson_next">Next: %1$s at %2$s</string>
+    <string name="home_lessons_done">Classes are over for today</string>
+    <string name="home_lesson_room">Room %1$s</string>
+    <plurals name="home_lesson_count">
+        <item quantity="one">%d class today</item>
+        <item quantity="other">%d classes today</item>
+    </plurals>
+    <string name="home_dash">–</string>
+    <string name="home_open_projects">open projects</string>
+    <string name="home_overdue">%1$d overdue</string>
+    <string name="home_average">average</string>
+    <string name="home_studied_today">studied today</string>
+    <string name="home_minutes">%1$d min</string>
+    <string name="home_statistics">Statistics</string>
+</resources>
